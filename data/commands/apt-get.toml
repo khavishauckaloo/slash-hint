@@ -1,0 +1,32 @@
+description = "Install and remove software, for scripts"
+options = ["-y, --yes | Answer yes to every question", "-s, --simulate | Show what would happen", "--no-install-recommends | Leave out recommended packages", "-q, --quiet | Less output"]
+
+[sub]
+install = "Install packages"
+update = "Refresh the list of packages"
+upgrade = "Install available updates"
+remove = "Remove packages, keep their settings"
+autoremove = "Remove packages nothing needs"
+purge = "Remove packages and their settings"
+dist-upgrade = "Upgrade, removing packages if needed"
+source = "Download the source of a package"
+build-dep = "Install what is needed to build a package"
+clean = "Delete downloaded packages"
+autoclean = "Delete old downloaded packages"
+download = "Download a package here"
+check = "Look for broken dependencies"
+
+[in.install]
+args = ["package*"]
+options = ["--reinstall | Install again", "-f, --fix-broken | Repair dependencies", "--only-upgrade | Do not install new packages"]
+[in.remove]
+args = ["installed*"]
+options = ["--purge | Delete settings too"]
+[in.purge]
+args = ["installed*"]
+[in.build-dep]
+args = ["package"]
+[in.source]
+args = ["package"]
+[in.download]
+args = ["package*"]

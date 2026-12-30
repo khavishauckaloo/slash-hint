@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/slash-hint">
+    <file>styles.css</file>
+    <file>icons/slash-hint-argument-symbolic.svg</file>
+    <file>icons/slash-hint-command-symbolic.svg</file>
+    <file>icons/slash-hint-directory-symbolic.svg</file>
+    <file>icons/slash-hint-file-symbolic.svg</file>
+    <file>icons/slash-hint-history-symbolic.svg</file>
+    <file>icons/slash-hint-host-symbolic.svg</file>
+    <file>icons/slash-hint-option-symbolic.svg</file>
+  </gresource>
+</gresources>

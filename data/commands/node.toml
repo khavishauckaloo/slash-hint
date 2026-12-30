@@ -1,0 +1,3 @@
+description = "Run JavaScript"
+args = ["file:js,mjs,cjs,ts", "path*"]
+options = ["-e, --eval <text> | Run this code", "-p, --print <text> | Run and print the result", "-v, --version | Show the version", "-i, --interactive | Open the prompt", "-r, --require <file> | Load a module first", "-c, --check | Only check the syntax", "--watch | Restart when files change", "--inspect | Allow a debugger", "--test | Run tests", "--env-file <file> | Read variables from a file"]

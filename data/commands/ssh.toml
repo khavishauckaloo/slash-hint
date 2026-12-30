@@ -1,0 +1,3 @@
+description = "Log in to another computer"
+args = ["host"]
+options = ["-p <text> | Port", "-i <file> | Key file", "-l <text> | User name", "-L <text> | Forward a local port", "-R <text> | Forward a remote port", "-D <text> | Open a SOCKS proxy", "-J <host> | Go through another host", "-N | Do not run a command", "-f | Go to the background", "-A | Forward the agent", "-X | Forward X11", "-t | Ask for a terminal", "-v | Explain what happens", "-C | Compress", "-F <file> | Use this settings file"]

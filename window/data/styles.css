@@ -1,0 +1,58 @@
+/* The look of https://khavishauckaloo.github.io, from its assets/style.css.
+   src/ui/terminal.rs has the same colours for the popup drawn inside the terminal. */
+
+@define-color card #181818;
+@define-color line #2c2c2c;
+@define-color fg #eeeeee;
+@define-color mut #a0a0a0;
+@define-color ac #e5e7eb;
+@define-color ac2 #242424;
+
+window.slash-hint {
+  background: @card;
+  color: @fg;
+  border: 1px solid @line;
+  font-family: "Liberation Mono", "Ubuntu Mono", monospace;
+  font-size: 10pt;
+  animation: appear 120ms ease-out;
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+window.slash-hint list {
+  background: transparent;
+  padding: 5px;
+}
+
+window.slash-hint row {
+  padding: 5px 9px;
+  margin: 1px 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  outline: none;
+  transition: background 140ms, border-color 140ms;
+}
+
+window.slash-hint row:selected {
+  background: @ac2;
+  border-color: @line;
+}
+
+window.slash-hint .name { color: @fg; }
+window.slash-hint row:selected .name { color: @ac; font-weight: 600; }
+window.slash-hint .about { color: @mut; font-size: 9.5pt; }
+
+window.slash-hint .kind {
+  color: @mut;
+  font-size: 7.5pt;
+  letter-spacing: 0.06em;
+}
+
+window.slash-hint image { color: @mut; }
+
+window.slash-hint scrollbar { background: transparent; border: none; }
+window.slash-hint scrollbar slider { background: @line; min-width: 4px; }

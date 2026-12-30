@@ -1,0 +1,33 @@
+description = "JavaScript packages"
+options = ["-g, --global | For the whole system", "--version | Show the version"]
+
+[sub]
+install = "Install packages"
+run = "Run a script of this project"
+start = "Run the start script"
+test = "Run the test script"
+init = "Create a package.json"
+ci = "Install exactly what the lock file says"
+uninstall = "Remove a package"
+update = "Update packages"
+outdated = "List packages with an update"
+audit = "Look for known security problems"
+publish = "Publish this package"
+exec = "Run a command from a package"
+list = "List installed packages"
+view = "Describe a package"
+link = "Link a local package"
+cache = "Manage the cache"
+version = "Raise the version"
+login = "Log in to the registry"
+
+[in.install]
+options = ["-D, --save-dev | Only needed for development", "-g, --global | For the whole system", "-E, --save-exact | Pin the exact version", "--legacy-peer-deps | Ignore peer dependencies"]
+[in.run]
+args = ["npm-script"]
+[in.audit]
+sub = { fix = "Install safe updates" }
+[in.cache]
+sub = { clean = "Empty it", verify = "Check it" }
+[in.version]
+args = ["choice:patch,minor,major"]

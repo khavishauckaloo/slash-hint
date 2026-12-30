@@ -1,0 +1,52 @@
+description = "Install and remove software"
+options = ["-y, --yes | Answer yes to every question", "-s, --simulate | Show what would happen", "--no-install-recommends | Leave out recommended packages", "-q, --quiet | Less output"]
+
+[sub]
+install = "Install software packages"
+update = "Refresh the list of packages"
+upgrade = "Install available updates"
+remove = "Remove packages, keep their settings"
+search = "Search for a package"
+show = "Describe a package"
+list = "List packages"
+autoremove = "Remove packages nothing needs"
+purge = "Remove packages and their settings"
+full-upgrade = "Upgrade, removing packages if needed"
+reinstall = "Install a package again"
+depends = "Show what a package needs"
+rdepends = "Show what needs a package"
+policy = "Show versions and where they come from"
+clean = "Delete downloaded packages"
+autoclean = "Delete old downloaded packages"
+download = "Download a package here"
+changelog = "Show the changes of a package"
+source = "Download the source of a package"
+edit-sources = "Edit the list of sources"
+
+[in.install]
+args = ["package*"]
+options = ["--reinstall | Install again", "--no-install-recommends | Leave out recommended packages", "--install-suggests | Include suggested packages", "-f, --fix-broken | Repair dependencies", "--only-upgrade | Do not install new packages", "-t, --target-release <text> | Take it from this release"]
+[in.remove]
+args = ["installed*"]
+options = ["--purge | Delete settings too", "--autoremove | Also remove what nothing needs"]
+[in.purge]
+args = ["installed*"]
+[in.reinstall]
+args = ["installed*"]
+[in.autoremove]
+options = ["--purge | Delete settings too"]
+[in.show]
+args = ["package*"]
+[in.depends]
+args = ["package"]
+[in.rdepends]
+args = ["package"]
+[in.policy]
+args = ["package*"]
+[in.download]
+args = ["package*"]
+[in.changelog]
+args = ["package"]
+[in.list]
+args = ["package*"]
+options = ["--installed | Installed packages", "--upgradable | Packages with an update", "-a, --all-versions | Every version"]

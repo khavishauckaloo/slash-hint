@@ -1,0 +1,66 @@
+description = "Run containers without a daemon"
+options_first = true
+options = ["--version | Show the version"]
+
+[sub]
+ps = "List containers"
+run = "Create and start a container"
+exec = "Run a command in a container"
+images = "List images"
+build = "Build an image"
+pod = "Manage pods"
+logs = "Show the output of a container"
+stop = "Stop containers"
+start = "Start stopped containers"
+restart = "Restart containers"
+rm = "Remove containers"
+rmi = "Remove images"
+pull = "Download an image"
+push = "Upload an image"
+inspect = "Show details"
+container = "Manage containers"
+machine = "Manage virtual machines"
+image = "Manage images"
+volume = "Manage volumes"
+network = "Manage networks"
+system = "Disk usage and cleaning up"
+cp = "Copy files in or out"
+stats = "Show live resource use"
+top = "Show processes of a container"
+tag = "Give an image another name"
+login = "Log in to a registry"
+logout = "Log out of a registry"
+info = "Show information about the system"
+kill = "Stop containers at once"
+create = "Create a container without starting it"
+rename = "Rename a container"
+port = "Show published ports"
+search = "Search for an image"
+
+[in.ps]
+options = ["-a, --all | Include stopped containers", "-q, --quiet | Only ids", "-s, --size | Show sizes", "-l, --latest | The last one created", "-f, --filter <text> | Only matching ones", "--no-trunc | Do not shorten", "--format <text> | Choose the columns"]
+[in.run]
+options = ["-it | Use it from this terminal", "--rm | Remove it afterwards", "-d, --detach | Run in the background", "-p, --publish <text> | Publish a port", "-v, --volume <path> | Share a folder", "-e, --env <text> | Set a variable", "--name <text> | Name it", "-w, --workdir <text> | Folder to start in", "--network <text> | Connect to a network", "--entrypoint <text> | Run this instead", "--restart <choice:no,always,unless-stopped,on-failure> | When to restart"]
+[in.exec]
+options = ["-it | Use it from this terminal", "-u, --user <text> | Run as this user", "-w, --workdir <text> | Folder to start in", "-e, --env <text> | Set a variable"]
+[in.build]
+args = ["dir"]
+options = ["-t, --tag <text> | Name the image", "-f, --file <file> | Use this build file", "--no-cache | Build every step again", "--build-arg <text> | Set a build variable", "--target <text> | Stop at this stage", "--pull | Look for newer base images"]
+[in.logs]
+options = ["-f, --follow | Keep showing new lines", "-n, --tail <text> | Limit how many lines", "-t, --timestamps | Show times", "--since <text> | Newer than this"]
+[in.images]
+options = ["-a, --all | Include layers", "-q, --quiet | Only ids"]
+[in.rm]
+options = ["-f, --force | Even if it is running", "-v, --volumes | Remove its volumes"]
+[in.container]
+sub = { ls = "List", prune = "Remove stopped ones", inspect = "Show details", rm = "Remove", stop = "Stop", start = "Start", logs = "Show output" }
+[in.image]
+sub = { ls = "List", prune = "Remove unused ones", build = "Build", rm = "Remove", pull = "Download", inspect = "Show details", history = "Show layers" }
+[in.volume]
+sub = { ls = "List", create = "Create", rm = "Remove", prune = "Remove unused ones", inspect = "Show details" }
+[in.network]
+sub = { ls = "List", create = "Create", rm = "Remove", prune = "Remove unused ones", inspect = "Show details", connect = "Connect a container", disconnect = "Disconnect a container" }
+[in.system]
+sub = { df = "Show disk usage", prune = "Remove what is not used", info = "Show information" }
+[in.pod]
+sub = { ps = "List", create = "Create", rm = "Remove", start = "Start", stop = "Stop", inspect = "Show details" }

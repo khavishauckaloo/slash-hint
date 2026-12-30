@@ -1,0 +1,25 @@
+description = "Python packages"
+options = ["-V, --version | Show the version", "-q, --quiet | Less output", "-v, --verbose | More output"]
+
+[sub]
+install = "Install packages"
+uninstall = "Remove packages"
+list = "List installed packages"
+freeze = "List packages in requirements format"
+show = "Describe an installed package"
+check = "Look for broken requirements"
+download = "Download without installing"
+cache = "Manage the cache"
+wheel = "Build wheels"
+config = "Manage settings"
+index = "Look up available versions"
+
+[in.install]
+args = ["path"]
+options = ["-r, --requirement <file> | Install from a requirements file", "-e, --editable <dir> | Install a project in place", "-U, --upgrade | Update if already installed", "--user | For your user only", "--no-cache-dir | Do not use the cache", "--break-system-packages | Allow changing the system's Python", "--dry-run | Show what would happen"]
+[in.uninstall]
+options = ["-y, --yes | Do not ask", "-r, --requirement <file> | Everything in this file"]
+[in.list]
+options = ["-o, --outdated | Packages with an update", "--user | Only for your user", "--format <choice:columns,freeze,json> | Format"]
+[in.cache]
+sub = { dir = "Show where it is", info = "Show its size", purge = "Empty it", list = "List it" }

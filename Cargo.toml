@@ -1,0 +1,55 @@
+[workspace]
+members = ["window"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.93"
+license = "Apache-2.0"
+authors = ["Khavish Auckaloo <a.khavish.personal@gmail.com>"]
+repository = "https://github.com/khavishauckaloo/slash-hint"
+
+[package]
+name = "slash-hint"
+description = "Command suggestions for the terminal you already use"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = false
+autotests = false
+
+[lib]
+name = "slash_hint"
+
+[[bin]]
+name = "slash-hint"
+path = "src/main.rs"
+
+[[test]]
+name = "tests"
+path = "tests/main.rs"
+
+[dependencies]
+glob = "0.3"
+nix = { version = "0.32", features = ["event", "fs", "inotify", "ioctl", "poll", "process", "signal", "socket", "term", "user"] }
+regex = "1"
+rusqlite = { version = "0.44", features = ["bundled"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+toml = { version = "1", features = ["preserve_order"] }
+unicode-width = "0.2"
+
+[dev-dependencies]
+alacritty_terminal = "0.26"
+tempfile = "3"
+
+# The popup starts on every Tab, so small and quick to load matters most.
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(coverage)"] }

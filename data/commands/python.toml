@@ -1,0 +1,4 @@
+description = "Run Python"
+aliases = ["python3"]
+args = ["file:py,pyw,pyz", "path*"]
+options = ["-m <module> | Run a module", "-c <text> | Run this code", "-V, --version | Show the version", "-i | Stay open afterwards", "-u | Do not hold back output", "-B | Do not write .pyc files", "-O | Optimise", "-q | No start message", "-W <text> | Control warnings", "-X <text> | Set an implementation option", "-I | Isolated mode", "-s | Skip packages of your user", "-v | Trace imports", "-h, --help | Show help"]

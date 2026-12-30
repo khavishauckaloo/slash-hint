@@ -1,0 +1,107 @@
+# Small commands that work on files share this one file.
+
+[commands.cd]
+description = "Change folder"
+args = ["dir"]
+
+[commands.ls]
+description = "List files"
+args = ["path*"]
+options = ["-l | Details", "-a, --all | Include hidden files", "-h, --human-readable | Readable sizes", "-la | Details, with hidden files", "-lh | Details, readable sizes", "-t | Newest first", "-S | Largest first", "-r, --reverse | Reverse the order", "-R, --recursive | Include subfolders", "-d, --directory | The folder itself", "-1 | One per line", "-A, --almost-all | Hidden files, not . and .."]
+
+[commands.mkdir]
+description = "Create folders"
+args = ["dir*"]
+options = ["-p, --parents | Create parent folders as needed", "-v, --verbose | Say what was created", "-m, --mode <text> | Set permissions"]
+
+[commands.rmdir]
+description = "Remove empty folders"
+args = ["dir*"]
+options = ["-p, --parents | Also remove empty parents"]
+
+[commands.rm]
+description = "Delete files"
+args = ["path*"]
+options = ["-i | Ask before every file", "-I | Ask once", "-r, --recursive | Include folders", "-f, --force | Never ask", "-v, --verbose | Say what was deleted", "-d, --dir | Remove empty folders"]
+
+[commands.cp]
+description = "Copy files"
+args = ["path*"]
+options = ["-r, --recursive | Include folders", "-a, --archive | Keep everything as it is", "-i, --interactive | Ask before overwriting", "-n, --no-clobber | Never overwrite", "-u, --update | Only if newer", "-v, --verbose | Say what was copied", "-p | Keep times and permissions"]
+
+[commands.mv]
+description = "Move or rename files"
+args = ["path*"]
+options = ["-i, --interactive | Ask before overwriting", "-n, --no-clobber | Never overwrite", "-u, --update | Only if newer", "-v, --verbose | Say what was moved", "-f, --force | Never ask"]
+
+[commands.chmod]
+description = "Change permissions"
+args = ["choice:+x,-x,u+x,644,755,600,700,u+w,go-w,a+r", "path*"]
+options = ["-R, --recursive | Include everything inside", "-v, --verbose | Say what was done", "-c, --changes | Only say what changed", "--reference <file> | Copy from this file"]
+
+[commands.chown]
+description = "Change the owner"
+args = ["user", "path*"]
+options = ["-R, --recursive | Include everything inside", "-v, --verbose | Say what was done", "-h, --no-dereference | The link, not its target", "--reference <file> | Copy from this file"]
+
+[commands.cat]
+description = "Print files"
+args = ["file*"]
+options = ["-n, --number | Number the lines", "-A, --show-all | Show hidden characters"]
+
+[commands.less]
+description = "Page through a file"
+args = ["file*"]
+
+[commands.nano]
+description = "Edit a file"
+args = ["file*"]
+
+[commands.vim]
+description = "Edit a file"
+args = ["file*"]
+
+[commands.touch]
+description = "Create a file or update its time"
+args = ["path*"]
+
+[commands.head]
+description = "Print the start of a file"
+args = ["file*"]
+options = ["-n, --lines <text> | How many lines"]
+
+[commands.tail]
+description = "Print the end of a file"
+args = ["file*"]
+options = ["-f, --follow | Keep showing new lines", "-n, --lines <text> | How many lines", "-F | Follow, even if replaced"]
+
+[commands.grep]
+description = "Search in files"
+args = ["none", "path*"]
+options = ["-r, --recursive | Include folders", "-i, --ignore-case | Ignore case", "-n, --line-number | Show line numbers", "-v, --invert-match | Lines that do not match", "-l, --files-with-matches | Only file names", "-E, --extended-regexp | Extended patterns", "-w, --word-regexp | Whole words", "-c, --count | Count matches", "-F, --fixed-strings | Plain text"]
+
+[commands.make]
+description = "Build a project"
+args = ["make-target*"]
+options = ["-j, --jobs <text> | Run this many at once", "-n, --dry-run | Show what would run", "-B, --always-make | Build everything", "-C, --directory <dir> | Start in this folder", "-f, --file <file> | Use this file"]
+
+[commands.kill]
+description = "Send a signal to a process"
+options = ["-9 | Stop it at once", "-15 | Ask it to stop", "-l | List signals"]
+
+[commands.sudo]
+description = "Run a command as administrator"
+options = ["-u, --user <user> | Run as this user", "-i, --login | Open a shell", "-k | Forget the password", "-l, --list | Show what you may run", "-E | Keep variables", "-v | Renew the password time"]
+
+[commands.tar]
+description = "Pack and unpack archives"
+args = ["path*"]
+options = ["-xzf <file> | Unpack a .tar.gz", "-czf <path> | Create a .tar.gz", "-xf <file> | Unpack", "-cf <path> | Create", "-tf <file> | List what is inside", "-C, --directory <dir> | Work in this folder"]
+
+[commands.man]
+description = "Read the manual"
+args = ["executable"]
+
+[commands.which]
+description = "Show where a command is"
+args = ["executable*"]

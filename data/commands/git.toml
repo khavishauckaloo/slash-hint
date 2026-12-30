@@ -1,0 +1,128 @@
+description = "Version control"
+options_first = true       # "git -C x log", never "git log -C x"
+options = [
+  "-C <dir> | Run as if started in this folder", "--version | Show the version",
+  "--no-pager | Do not page the output", "-c <text> | Set a configuration value for this run",
+]
+
+[sub]
+status = "Show what has changed"
+add = "Stage files for the next commit"
+commit = "Record the staged changes"
+push = "Send commits to a remote"
+pull = "Fetch and merge from a remote"
+checkout = "Switch branches or restore files"
+switch = "Switch branches"
+branch = "List, create or delete branches"
+log = "Show the commit history"
+diff = "Show changes line by line"
+clone = "Copy a repository"
+fetch = "Download from a remote"
+merge = "Join another branch into this one"
+rebase = "Replay commits on top of another branch"
+stash = "Put changes aside for later"
+restore = "Restore files"
+reset = "Move the branch, or unstage files"
+remote = "Manage remotes"
+show = "Show a commit"
+tag = "List, create or delete tags"
+init = "Create a repository"
+rm = "Remove files from git"
+mv = "Move or rename a file"
+cherry-pick = "Apply commits from elsewhere"
+revert = "Undo a commit with a new one"
+config = "Read or change settings"
+blame = "Show who last changed each line"
+clean = "Delete untracked files"
+grep = "Search tracked files"
+bisect = "Find the commit that broke something"
+worktree = "Manage extra working folders"
+submodule = "Manage submodules"
+reflog = "Show where branches have pointed"
+describe = "Name a commit after the nearest tag"
+archive = "Export files as an archive"
+apply = "Apply a patch"
+check-ignore = "Show why a file is ignored"
+
+[in.add]
+args = ["path*"]
+options = ["-A, --all | Stage every change", "-p, --patch | Choose parts of files", "-u, --update | Only files git already tracks", "-n, --dry-run | Show what would be staged", "-f, --force | Include ignored files"]
+[in.commit]
+args = ["path*"]
+options = ["-m, --message <text> | Message of the commit", "-a, --all | Stage tracked files first", "--amend | Replace the last commit", "--no-edit | Keep the message", "-s, --signoff | Add a Signed-off-by line", "-v, --verbose | Show the changes in the editor", "--allow-empty | Commit without changes"]
+[in.push]
+args = ["remote", "branch"]
+options = ["-u, --set-upstream | Track the remote branch", "--tags | Send tags as well", "--force-with-lease | Overwrite only if nobody else pushed", "-n, --dry-run | Show what would be sent", "--delete | Delete the remote branch"]
+[in.pull]
+args = ["remote", "branch"]
+options = ["--rebase | Rebase instead of merging", "--ff-only | Only when no merge is needed", "--autostash | Put changes aside during the pull"]
+[in.checkout]
+args = ["branch", "path*"]
+options = ["-b <text> | Create a branch and switch to it", "-t, --track | Track the remote branch", "--detach | Look at a commit without a branch", "-- | Paths follow"]
+[in.switch]
+args = ["branch"]
+options = ["-c, --create <text> | Create a branch and switch to it", "-d, --detach | Look at a commit without a branch"]
+[in.branch]
+args = ["branch*"]
+options = ["-a, --all | Include remote branches", "-d, --delete | Delete a merged branch", "-D | Delete a branch even if it is not merged", "-m, --move | Rename a branch", "-r, --remotes | List remote branches", "-v, --verbose | Show the last commit of each", "--show-current | Print the current branch"]
+[in.log]
+args = ["branch", "path*"]
+options = ["--oneline | One line per commit", "--graph | Draw the branches", "--all | Every branch", "-n <text> | Limit how many", "--stat | Show changed files", "-p, --patch | Show the changes", "--since <text> | Newer than a date", "--author <text> | By one person", "--decorate | Show branch and tag names"]
+[in.diff]
+args = ["path*"]
+options = ["--staged | Changes that are staged", "--stat | Summary per file", "--name-only | File names only", "-w | Ignore white space", "--word-diff | Compare by word"]
+[in.fetch]
+args = ["remote", "branch"]
+options = ["--all | Every remote", "-p, --prune | Forget branches deleted on the remote", "--tags | Fetch every tag"]
+[in.merge]
+args = ["branch"]
+options = ["--no-ff | Always make a merge commit", "--squash | Combine into one change", "--abort | Give up the merge", "--continue | Finish the merge"]
+[in.rebase]
+args = ["branch"]
+options = ["-i, --interactive | Edit the list of commits", "--continue | Go on after fixing a conflict", "--abort | Give up the rebase", "--skip | Skip this commit", "--onto <branch> | New base"]
+[in.stash]
+sub = { push = "Put changes aside", pop = "Bring the last ones back", list = "List what is stashed", apply = "Bring back and keep", drop = "Delete one", show = "Show one", clear = "Delete all" }
+[in.restore]
+args = ["path*"]
+options = ["--staged | Unstage", "--source <branch> | Take files from here"]
+[in.reset]
+args = ["path*"]
+options = ["--soft | Keep changes staged", "--mixed | Keep changes, unstage them", "--hard | Throw changes away"]
+[in.remote]
+sub = { add = "Add a remote", remove = "Remove a remote", rename = "Rename a remote", show = "Describe a remote", get-url = "Print the address", set-url = "Change the address", prune = "Forget deleted branches" }
+options = ["-v, --verbose | Show addresses"]
+[in."remote remove"]
+args = ["remote"]
+[in."remote show"]
+args = ["remote"]
+[in."remote get-url"]
+args = ["remote"]
+[in."remote set-url"]
+args = ["remote"]
+[in.rm]
+args = ["path*"]
+options = ["--cached | Keep the file on disk", "-r | Include folders", "-f, --force | Even if it has changes"]
+[in.mv]
+args = ["path*"]
+[in.show]
+args = ["branch"]
+options = ["--stat | Summary per file", "--name-only | File names only"]
+[in.cherry-pick]
+args = ["branch"]
+options = ["-x | Note the original commit", "--continue | Go on after a conflict", "--abort | Give up"]
+[in.tag]
+options = ["-a | Annotated tag", "-m <text> | Message of the tag", "-d, --delete | Delete a tag", "-l, --list | List tags"]
+[in.clean]
+args = ["path*"]
+options = ["-n, --dry-run | Show what would be deleted", "-d | Include folders", "-f, --force | Really delete", "-x | Include ignored files"]
+[in.blame]
+args = ["file"]
+[in.config]
+options = ["--global | For every repository", "--list | List settings", "--unset | Remove a setting"]
+[in.worktree]
+sub = { add = "Create one", list = "List them", remove = "Remove one", prune = "Forget missing ones" }
+[in.submodule]
+sub = { add = "Add one", init = "Register them", update = "Check them out", status = "Show their state" }
+[in.check-ignore]
+args = ["path*"]
+options = ["-v, --verbose | Show the rule that matches"]

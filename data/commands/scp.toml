@@ -1,0 +1,3 @@
+description = "Copy files to or from another computer"
+args = ["path*"]
+options = ["-r | Include folders", "-P <text> | Port", "-i <file> | Key file", "-p | Keep times and permissions", "-C | Compress", "-q | Less output"]

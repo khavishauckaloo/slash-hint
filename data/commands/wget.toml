@@ -1,0 +1,2 @@
+description = "Download files"
+options = ["-c, --continue | Resume a download", "-O, --output-document <path> | Save to this file", "-P, --directory-prefix <dir> | Save in this folder", "-q, --quiet | No output", "-r, --recursive | Follow links", "-i, --input-file <file> | Read addresses from a file", "-b, --background | Go to the background", "--limit-rate <text> | Limit the speed", "-N, --timestamping | Only if newer", "-m, --mirror | Mirror a site", "--show-progress | Always show progress"]

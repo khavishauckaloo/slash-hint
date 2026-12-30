@@ -1,0 +1,8 @@
+Slash Hint
+Copyright 2026 Khavish Auckaloo
+
+Licensed under the Apache License, Version 2.0. See the LICENSE file.
+
+The included ble.sh (vendor/blesh.tar.gz) is not part of the above.
+Copyright 2013, 2015-2023 Koichi Murase. BSD 3-Clause License.
+Its text is in vendor/blesh-LICENSE.md.

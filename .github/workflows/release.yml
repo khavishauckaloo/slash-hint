@@ -1,0 +1,47 @@
+# Push a tag such as v1.0.0 and this runs the tests, builds the .deb and
+# publishes it on the Releases page.
+
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
+
+  release:
+    needs: tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - name: The tag matches the version
+        run: |
+          version="$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -1)"
+          test "v$version" = "$GITHUB_REF_NAME"
+      # The same file that was tested a moment ago.
+      - uses: actions/download-artifact@v5
+        with:
+          name: package
+          path: dist
+      - name: Give it a name the README can link to
+        run: |
+          cd dist
+          mv slash-hint_*_amd64.deb slash-hint_amd64.deb
+          sha256sum slash-hint_amd64.deb > SHA256SUMS
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          awk -v v="${GITHUB_REF_NAME#v}" '
+            $1 == "##" && $2 == v {on=1; next}
+            on && /^## / {exit}
+            on' CHANGELOG.md > notes.md
+          gh release create "$GITHUB_REF_NAME" dist/slash-hint_amd64.deb dist/SHA256SUMS \
+            --title "Slash Hint ${GITHUB_REF_NAME#v}" --notes-file notes.md

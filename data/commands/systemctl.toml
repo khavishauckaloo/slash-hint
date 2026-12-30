@@ -1,0 +1,47 @@
+description = "Control services"
+options = ["--user | Services of your own session", "--now | Also start or stop it", "--no-pager | Do not page the output", "-l, --full | Do not shorten lines", "--type <choice:service,timer,socket,mount,target> | Only this type", "--state <choice:running,failed,active,inactive> | Only in this state", "--failed | Only failed units"]
+
+[sub]
+status = "Show how a service is doing"
+start = "Start a service"
+stop = "Stop a service"
+restart = "Stop and start a service"
+reload = "Ask a service to read its settings again"
+enable = "Start it at boot"
+disable = "Do not start it at boot"
+daemon-reload = "Read changed unit files"
+list-units = "List running units"
+list-unit-files = "List installed units"
+list-timers = "List timers"
+is-active = "Check if it is running"
+is-enabled = "Check if it starts at boot"
+is-failed = "Check if it failed"
+cat = "Show the unit file"
+edit = "Change the unit file"
+show = "Show every property"
+mask = "Make it impossible to start"
+unmask = "Undo mask"
+kill = "Send a signal"
+reset-failed = "Forget failures"
+suspend = "Suspend the computer"
+hibernate = "Hibernate the computer"
+reboot = "Restart the computer"
+poweroff = "Turn off the computer"
+
+[in]
+status = { args = ["unit*"] }
+start = { args = ["unit*"] }
+stop = { args = ["unit*"] }
+restart = { args = ["unit*"] }
+reload = { args = ["unit*"] }
+enable = { args = ["unit*"] }
+disable = { args = ["unit*"] }
+is-active = { args = ["unit*"] }
+is-enabled = { args = ["unit*"] }
+is-failed = { args = ["unit*"] }
+cat = { args = ["unit*"] }
+edit = { args = ["unit"] }
+show = { args = ["unit*"] }
+mask = { args = ["unit*"] }
+unmask = { args = ["unit*"] }
+kill = { args = ["unit"] }
