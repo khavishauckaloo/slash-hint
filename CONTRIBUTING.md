@@ -63,11 +63,12 @@ Types: `path`, `dir`, `file`, `file:py,txt`, `text`, `choice:a,b`, `branch`, `re
 
 ## What CI runs
 
-On every push to `main` and every pull request:
+On every push to `main` and every pull request, on both amd64 and arm64 (the lint only
+once):
 
 1. Every test in fish, zsh and bash on Ubuntu 26.04. Together they have to run
    every line.
-2. The `.deb` is built on Ubuntu 24.04, then installed with `apt`, used, updated and
+2. A `.deb` is built on Ubuntu 24.04, then installed with `apt`, used, updated and
    removed again on 24.04 and 26.04.
 3. An ordinary user installs from source, with the Rust that Ubuntu has, and uninstalls.
 4. `cargo fmt`, `cargo clippy` and `shellcheck`.

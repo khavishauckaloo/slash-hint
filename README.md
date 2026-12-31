@@ -77,18 +77,24 @@ the terminal in the pictures. You do not need that one to use it.
 | zsh 5.3 or newer | ✅ | ✅ | ✅ |
 | bash 4.4 or newer | ✅ | ✅ with ble.sh, included | ✅ |
 
-The package is for 64-bit PCs (amd64) and needs nothing else installed. There is
-no Windows or macOS version.
+There are packages for 64-bit PCs (amd64) and 64-bit ARM (arm64), and they need nothing
+else installed. There is no 32-bit package, and no Windows or macOS version.
 
 ## Installing
 
 ### Package (Ubuntu)
 
-Download [slash-hint_amd64.deb](https://github.com/khavishauckaloo/slash-hint/releases/latest/download/slash-hint_amd64.deb),
-then, in the folder it is in:
+Download the one for your computer. `dpkg --print-architecture` says which it is.
+
+| Computer | Package |
+|---|---|
+| Intel or AMD, 64-bit | [slash-hint_amd64.deb](https://github.com/khavishauckaloo/slash-hint/releases/latest/download/slash-hint_amd64.deb) |
+| ARM, 64-bit | [slash-hint_arm64.deb](https://github.com/khavishauckaloo/slash-hint/releases/latest/download/slash-hint_arm64.deb) |
+
+Then, in the folder it is in:
 
 ```bash
-sudo apt install ./slash-hint_amd64.deb
+sudo apt install ./slash-hint_$(dpkg --print-architecture).deb
 slash-hint setup
 ```
 

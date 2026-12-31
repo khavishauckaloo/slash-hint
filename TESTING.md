@@ -24,7 +24,7 @@ A test for a program you do not have is skipped. Coverage needs
 They use temporary home folders and daemons of their own, so your history, settings
 and shells are not touched.
 
-CI runs them on Ubuntu 26.04 for every push to `main`. It fails if a single line of
+CI runs them on Ubuntu 26.04, on amd64 and on arm64, for every push to `main`. It fails if a single line of
 the Rust code is not run by any test. The daemon, the list and the window are separate
 programs, and they are measured too. The scripts for the shells cannot be measured that
 way. They are covered by typing.
@@ -49,8 +49,8 @@ way. They are covered by typing.
 | **The window** | Its place, the mouse, scrolling, and xterm from the first key to the last | 5 |
 | **Real shells** | Typing into fish, zsh and bash and looking at the screen | 96 |
 | **Speed** | Large histories, large folders and many programs | 4 |
-| **Documentation** | Links, pictures, the version and the list of commands | 7 |
-| | **Total** | **312** |
+| **Documentation** | Links, pictures, the version and the list of commands | 8 |
+| | **Total** | **313** |
 
 <details>
 <summary>Every test, by name</summary>
@@ -384,6 +384,7 @@ way. They are covered by typing.
 - Every link inside a page has its heading
 - The changelog starts with this version
 - The website details point at real files
+- Every download is a file that is released
 - Every command is in the readme
 - Every setting is in the readme
 - The list of tests is up to date

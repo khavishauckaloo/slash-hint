@@ -17,10 +17,17 @@ permissions:
 env:
   CARGO_TERM_COLOR: always
 
+# Everything but the lint runs twice: on 64-bit PCs (amd64) and on 64-bit ARM (arm64).
 jobs:
   tests:
-    name: Tests and coverage
-    runs-on: ubuntu-latest
+    name: Tests and coverage (${{ matrix.architecture }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { architecture: amd64, runner: ubuntu-24.04 }
+          - { architecture: arm64, runner: ubuntu-24.04-arm }
     container: ubuntu:26.04
     timeout-minutes: 45
     steps:
@@ -50,10 +57,16 @@ jobs:
           { echo '```'; cargo llvm-cov report; echo '```'; } >> "$GITHUB_STEP_SUMMARY" || true
         shell: bash
 
-  # Built on the oldest Ubuntu that is supported. The release has the same file.
+  # Built on the oldest Ubuntu that is supported. The release has the same files.
   build:
-    name: Build the package
-    runs-on: ubuntu-latest
+    name: Build the package (${{ matrix.architecture }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { architecture: amd64, runner: ubuntu-24.04 }
+          - { architecture: arm64, runner: ubuntu-24.04-arm }
     container: ubuntu:24.04
     timeout-minutes: 30
     steps:
@@ -68,27 +81,28 @@ jobs:
           curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
       - run: bash scripts/build-deb.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
-          name: package
+          name: package-${{ matrix.architecture }}
           path: dist/*.deb
           if-no-files-found: error
           retention-days: 5
 
   # The package is installed with apt, used, updated and removed, as a user would.
   package:
-    name: Package on ${{ matrix.system }}
+    name: Package on ${{ matrix.system }} (${{ matrix.architecture }})
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.architecture == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
     container: ${{ matrix.system }}
     strategy:
       fail-fast: false
       matrix:
         system: ["ubuntu:24.04", "ubuntu:26.04"]
+        architecture: [amd64, arm64]
     steps:
       - uses: actions/download-artifact@v5
         with:
-          name: package
+          name: package-${{ matrix.architecture }}
           path: dist
       - name: Install and use it
         run: |
@@ -117,8 +131,14 @@ jobs:
 
   # An ordinary user without extra rights, with the Rust that Ubuntu has.
   source:
-    name: From source
-    runs-on: ubuntu-latest
+    name: From source (${{ matrix.architecture }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { architecture: amd64, runner: ubuntu-24.04 }
+          - { architecture: arm64, runner: ubuntu-24.04-arm }
     container: ubuntu:26.04
     timeout-minutes: 30
     steps:

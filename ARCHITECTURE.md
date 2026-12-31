@@ -131,4 +131,4 @@ Typical times on a small two-core machine:
 
 Change `version` in `Cargo.toml`, add a section to
 [CHANGELOG.md](CHANGELOG.md) and push a `v*` tag. The release workflow runs the
-tests, builds the `.deb` and publishes it. See [CONTRIBUTING.md](CONTRIBUTING.md).
+tests, builds the `.deb` for amd64 and arm64 and publishes both. See [CONTRIBUTING.md](CONTRIBUTING.md).

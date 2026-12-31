@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- A package for 64-bit ARM (arm64), next to the one for 64-bit PCs (amd64). Both are
+  built and tested on their own kind of processor.
+
 ## 1.0.0
 
 Initial release.

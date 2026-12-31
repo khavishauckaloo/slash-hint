@@ -85,6 +85,17 @@ fn the_website_details_point_at_real_files() {
 }
 
 #[test]
+fn every_download_is_a_file_that_is_released() {
+    let release = read(".github/workflows/release.yml");
+    let published = found(r"dist/(slash-hint_\w+\.deb)", &release);
+    assert_eq!(published, ["slash-hint_amd64.deb", "slash-hint_arm64.deb"]);
+    for name in ["README.md", "project-store.json"] {
+        let links = found(r"releases/latest/download/([\w.-]+)", &read(name));
+        assert_eq!(links, published, "{name}");
+    }
+}
+
+#[test]
 fn every_command_is_in_the_readme() {
     let text = read("README.md");
     let commands = found(r"(?m)^    ([a-z]+) ", &Sandbox::new().run(&["help"]).out);
