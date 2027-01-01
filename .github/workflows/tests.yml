@@ -100,7 +100,7 @@ jobs:
         system: ["ubuntu:24.04", "ubuntu:26.04"]
         architecture: [amd64, arm64]
     steps:
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v7
         with:
           name: package-${{ matrix.architecture }}
           path: dist
