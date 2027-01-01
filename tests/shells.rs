@@ -180,6 +180,29 @@ inline! {
     }
 }
 
+/// fish is woken once for every answer, and a late wake-up reads the last one again.
+#[test]
+fn a_late_wake_up_does_not_bring_back_a_dismissed_suggestion() {
+    if !modern_fish() {
+        return;
+    }
+    let sandbox = started();
+    let mut t = begin(&sandbox, Shell::Fish);
+    t.press("echo hel");
+    t.see_line("echo hel", "lo world");
+    t.key(ESCAPE);
+    t.see_line("echo hel", "");
+    for entry in fs::read_dir(sandbox.runtime("sessions")).unwrap() {
+        let name = entry.unwrap().file_name().into_string().unwrap();
+        if let Some(pid) = name.strip_suffix(".req") {
+            let pid = nix::unistd::Pid::from_raw(pid.parse().unwrap());
+            nix::sys::signal::kill(pid, Signal::SIGURG).unwrap();
+        }
+    }
+    t.settle_for(400);
+    assert_eq!((t.line(), t.ghost()), ("echo hel".into(), String::new()));
+}
+
 inline! {
     fn nothing_is_shown_with_the_cursor_inside_the_line(shell) {
         let sandbox = started();

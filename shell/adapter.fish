@@ -175,6 +175,7 @@ function __xorez_hint_take -a part
 end
 
 function __xorez_hint_dismiss
+    __xorez_hint_forget
     test -n "$__xorez_hint_ghost"; or return 1
     if test -n "$__xorez_hint_fix"
         __xorez_hint_verdict false $__xorez_hint_fix

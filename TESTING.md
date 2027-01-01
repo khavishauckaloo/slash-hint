@@ -47,11 +47,11 @@ way. They are covered by typing.
 | **Commands** | Every xorez-hint command and every check of doctor | 31 |
 | **The list** | Keys, mouse, small terminals and a daemon that leaves | 28 |
 | **The window** | Its place, the mouse, scrolling, and xterm from the first key to the last | 5 |
-| **Real shells** | Typing into fish, zsh and bash and looking at the screen | 96 |
+| **Real shells** | Typing into fish, zsh and bash and looking at the screen | 97 |
 | **The old name** | Settings and shell lines from before the rename | 2 |
 | **Speed** | Large histories, large folders and many programs | 4 |
 | **Documentation** | Links, pictures, the version and the list of commands | 8 |
-| | **Total** | **315** |
+| | **Total** | **316** |
 
 <details>
 <summary>Every test, by name</summary>
@@ -329,6 +329,7 @@ way. They are covered by typing.
 - Accepting all or one word (fish, zsh)
 - Accepting word by word leaves a clean line (fish, zsh)
 - Escape dismisses until the shell closes (fish, zsh)
+- A late wake up does not bring back a dismissed suggestion
 - Nothing is shown with the cursor inside the line (fish, zsh)
 - Running a line leaves the ghost behind (fish, zsh)
 - A line as wide as the terminal (fish, zsh)
