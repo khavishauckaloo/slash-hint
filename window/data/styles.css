@@ -2,14 +2,14 @@
    src/ui/terminal.rs has the same colours for the popup drawn inside the terminal. */
 
 @define-color card #181818;
-@define-color line #2c2c2c;
+@define-color line #5a3378;
 @define-color fg #eeeeee;
 @define-color mut #a0a0a0;
-@define-color ac #e5e7eb;
-@define-color ac2 #242424;
+@define-color ac #d385ff;
+@define-color ac2 #2e1f3d;
 
-window.slash-hint {
-  background: @card;
+window.xorez-hint {
+  background: linear-gradient(160deg, alpha(#c45cff, 0.14), transparent 45%), @card;
   color: @fg;
   border: 1px solid @line;
   font-family: "Liberation Mono", "Ubuntu Mono", monospace;
@@ -22,12 +22,12 @@ window.slash-hint {
   to { opacity: 1; }
 }
 
-window.slash-hint list {
+window.xorez-hint list {
   background: transparent;
   padding: 5px;
 }
 
-window.slash-hint row {
+window.xorez-hint row {
   padding: 5px 9px;
   margin: 1px 0;
   border: 1px solid transparent;
@@ -37,22 +37,23 @@ window.slash-hint row {
   transition: background 140ms, border-color 140ms;
 }
 
-window.slash-hint row:selected {
+window.xorez-hint row:selected {
   background: @ac2;
   border-color: @line;
 }
 
-window.slash-hint .name { color: @fg; }
-window.slash-hint row:selected .name { color: @ac; font-weight: 600; }
-window.slash-hint .about { color: @mut; font-size: 9.5pt; }
+window.xorez-hint .name { color: @fg; }
+window.xorez-hint row:selected .name { color: @ac; font-weight: 600; }
+window.xorez-hint .about { color: @mut; font-size: 9.5pt; }
 
-window.slash-hint .kind {
+window.xorez-hint .kind {
   color: @mut;
   font-size: 7.5pt;
   letter-spacing: 0.06em;
 }
 
-window.slash-hint image { color: @mut; }
+window.xorez-hint image { color: @mut; }
 
-window.slash-hint scrollbar { background: transparent; border: none; }
-window.slash-hint scrollbar slider { background: @line; min-width: 4px; }
+window.xorez-hint scrollbar { background: transparent; border: none; }
+window.xorez-hint image { color: #c45cff; }
+window.xorez-hint scrollbar slider { background: @line; min-width: 4px; }

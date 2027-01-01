@@ -1,13 +1,10 @@
 # Changelog
 
-## 1.0.1
-
-- A package for 64-bit ARM (arm64), next to the one for 64-bit PCs (amd64). Both are
-  built and tested on their own kind of processor.
-
 ## 1.0.0
 
-Initial release.
+Initial release, renamed from Slash Hint, with amethyst colours. Installing it
+replaces Slash Hint and keeps your settings and what it learned. Run
+`xorez-hint setup` once afterwards.
 
 ### Features
 
@@ -20,7 +17,7 @@ Initial release.
 - Files, branches, hosts, services, packages, npm scripts and make targets.
 - Learns from what you run, on your computer only. Commands that look as if they
   hold a secret are not stored.
-- `slash-hint doctor` finds problems and says how to fix them.
+- `xorez-hint doctor` finds problems and says how to fix them.
 - If the daemon stops, the shell goes on without it.
 - Written in Rust. The list opens about 2 ms after `Tab`, and the daemon takes about
   12 MB of memory.
@@ -28,8 +25,8 @@ Initial release.
 ### Installing and removing
 
 - A `.deb` for Ubuntu that needs nothing else, and an installer from source that needs no password.
-- `slash-hint uninstall` gives your shell files back as they were.
+- `xorez-hint uninstall` gives your shell files back as they were.
 
 ### Requirements
 
-- Linux. The package is for 64-bit PCs (amd64). Tested on Ubuntu 24.04 and 26.04.
+- Linux. The packages are for 64-bit PCs (amd64) and 64-bit ARM (arm64). Tested on Ubuntu 24.04 and 26.04.

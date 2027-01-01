@@ -9,12 +9,12 @@ use std::time::{Duration, Instant};
 
 use nix::sys::signal::Signal;
 use serde_json::{Value, json};
-use slash_hint::communication::client::{Client, Unavailable, ask, reach};
-use slash_hint::communication::mailbox::{Kind, Mailbox, split};
-use slash_hint::communication::security::{is_from, is_waiting, process_name};
-use slash_hint::communication::server::{Daemon, End, Refusal};
-use slash_hint::core::tokenizer::Shell;
-use slash_hint::utils::paths::user;
+use xorez_hint::communication::client::{Client, Unavailable, ask, reach};
+use xorez_hint::communication::mailbox::{Kind, Mailbox, split};
+use xorez_hint::communication::security::{is_from, is_waiting, process_name};
+use xorez_hint::communication::server::{Daemon, End, Refusal};
+use xorez_hint::core::tokenizer::Shell;
+use xorez_hint::utils::paths::user;
 
 use crate::support::{Reply, Sandbox, pretend, wait, wait_until};
 
@@ -55,7 +55,7 @@ fn reloading_refreshing_and_forgetting() {
     let ran = json!({"type": "ran", "command": "echo one", "cwd": "/", "status": 0, "session": 7});
     tell(&mut daemon, &sandbox, ran);
     assert_eq!(daemon.sessions[&7].previous, "echo one");
-    sandbox.write(".config/slash-hint/config.toml", "[suggestions]\nghost = false\n");
+    sandbox.write(".config/xorez-hint/config.toml", "[suggestions]\nghost = false\n");
     for kind in ["reload", "refresh"] {
         assert_eq!(tell(&mut daemon, &sandbox, json!({"type": kind}))["type"], "ok");
     }
@@ -70,7 +70,7 @@ fn reloading_refreshing_and_forgetting() {
 #[test]
 fn a_signal_reads_the_settings_again() {
     let mut sandbox = Sandbox::started();
-    sandbox.write(".config/slash-hint/config.toml", "[popup]\nrows = 1\n");
+    sandbox.write(".config/xorez-hint/config.toml", "[popup]\nrows = 1\n");
     sandbox.signal(Signal::SIGHUP);
     wait_until("the settings", || {
         sandbox.ask(Value::Null).unwrap()["problems"].as_array().unwrap().len() == 1
@@ -108,7 +108,7 @@ fn a_slow_answer_is_not_waited_for() {
     sandbox.only(&["bash", "sleep"]);
     sandbox.fake("fish", "sleep 20");
     let settings = "[completion]\ntimeout_ms = 5000\n";
-    sandbox.write(".config/slash-hint/config.toml", settings);
+    sandbox.write(".config/xorez-hint/config.toml", settings);
     let mut daemon = inside(&sandbox);
     let slow = json!({"type": "complete", "request_id": "slow", "buffer": "frob a", "cursor": 6,
                       "cwd": "/", "native": true});
@@ -133,7 +133,7 @@ fn a_question_that_takes_too_long_gets_an_empty_answer() {
     sandbox.only(&["bash", "sleep"]);
     // It ignores the time limit by starting something that holds on to its output.
     sandbox.fake("fish", "sleep 0.4; echo late");
-    sandbox.write(".config/slash-hint/config.toml", "[completion]\ntimeout_ms = 50\n");
+    sandbox.write(".config/xorez-hint/config.toml", "[completion]\ntimeout_ms = 50\n");
     let mut daemon = inside(&sandbox);
     let slow = json!({"type": "complete", "request_id": "slow", "buffer": "frob a", "cursor": 6,
                       "cwd": "/", "native": true});
@@ -228,7 +228,7 @@ fn a_disk_that_hangs() {
 #[test]
 fn history_that_is_not_imported() {
     let sandbox = Sandbox::new();
-    sandbox.write(".config/slash-hint/config.toml", "[history]\nimport = false\n");
+    sandbox.write(".config/xorez-hint/config.toml", "[history]\nimport = false\n");
     assert!(Daemon::open(&sandbox.env(), false).unwrap().engine.index.is_empty());
 }
 
@@ -257,7 +257,7 @@ fn history_that_cannot_be_read() {
 #[test]
 fn import_takes_only_what_is_new() {
     let mut sandbox = Sandbox::new();
-    let now = slash_hint::core::engine::now() as i64;
+    let now = xorez_hint::core::engine::now() as i64;
     sandbox.write(".bash_history", &format!("#{}\ngit status\n", now - 50));
     sandbox.start();
     sandbox.run(&["import"]).says(0, &["Added 0 commands."]);
@@ -307,7 +307,7 @@ fn a_shell_that_does_not_read_its_answers_is_dropped() {
     assert_eq!(tell(&mut daemon, &sandbox, json!({"type": "status"}))["type"], "status");
 }
 
-/// As with "slash-hint restart": the old one is still saving when the new one starts.
+/// As with "xorez-hint restart": the old one is still saving when the new one starts.
 #[test]
 fn a_daemon_waits_for_one_that_is_stopping() {
     let sandbox = Sandbox::new();
@@ -476,6 +476,6 @@ fn connecting_never_waits() {
 #[test]
 fn a_folder_somebody_else_made() {
     let sandbox = Sandbox::new();
-    File::create(sandbox.base().join("run/slash-hint")).unwrap();
+    File::create(sandbox.base().join("run/xorez-hint")).unwrap();
     sandbox.run(&["daemon"]).says(1, &["cannot start", "belongs to somebody else"]);
 }

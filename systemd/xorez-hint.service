@@ -1,9 +1,9 @@
 # Installed for your user, never for the whole system. @RUN@ is replaced by the
-# path of slash-hint when it is installed.
+# path of xorez-hint when it is installed.
 
 [Unit]
-Description=Slash Hint command suggestions
-Documentation=https://github.com/khavishauckaloo/slash-hint
+Description=Xorez Hint command suggestions
+Documentation=https://github.com/khavishauckaloo/xorez-hint
 StartLimitIntervalSec=60
 StartLimitBurst=5
 

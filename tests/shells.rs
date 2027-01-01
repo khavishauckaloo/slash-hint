@@ -6,8 +6,8 @@ use std::time::{Duration, Instant};
 
 use nix::sys::signal::Signal;
 use serde_json::Value;
-use slash_hint::core::tokenizer::Shell;
-use slash_hint::utils::platform::shell_version;
+use xorez_hint::core::tokenizer::Shell;
+use xorez_hint::utils::platform::shell_version;
 
 use crate::support::{
     CLEAR, DOWN, ENTER, ESCAPE, LEFT, RIGHT, Sandbox, TAB, Terminal, UP, WORD_RIGHT, wait,
@@ -94,7 +94,7 @@ fn settings(shell: Shell) -> &'static str {
     }
 }
 
-/// A quiet shell with a short prompt, some lines of its own, and Slash Hint.
+/// A quiet shell with a short prompt, some lines of its own, and Xorez Hint.
 fn prepare(sandbox: &Sandbox, shell: Shell, extra: &str) {
     let start = match shell {
         Shell::Fish => "function fish_prompt; echo -n 'P> '; end\nset -g fish_greeting\n",
@@ -401,7 +401,7 @@ every! {
 
 every! {
     /// Its options come from the completions installed with the shells.
-    fn a_command_slash_hint_does_not_know(shell) {
+    fn a_command_xorez_hint_does_not_know(shell) {
         let sandbox = started();
         let mut t = begin(&sandbox, shell);
         t.press("gzip --");
@@ -469,11 +469,11 @@ every! {
 }
 
 every! {
-    fn the_shell_starts_after_slash_hint_was_deleted(shell) {
+    fn the_shell_starts_after_xorez_hint_was_deleted(shell) {
         let sandbox = started();
         drop(begin(&sandbox, shell));
         let file = if shell == Shell::Fish {
-            ".config/fish/conf.d/slash-hint.fish"
+            ".config/fish/conf.d/xorez-hint.fish"
         } else {
             settings(shell)
         };
@@ -552,7 +552,7 @@ every! {
 
 every! {
     /// Ctrl+C also counts in the very moment in which a suggestion arrives. (Below 2 ms
-    /// fish loses it without Slash Hint too.)
+    /// fish loses it without Xorez Hint too.)
     fn interrupting_right_after_a_key(shell) {
         let sandbox = started();
         let mut t = begin(&sandbox, shell);
@@ -702,7 +702,7 @@ every! {
     fn turning_it_off_in_one_shell(shell) {
         let sandbox = started();
         let mut t = begin(&sandbox, shell);
-        t.press("slash_hint_off");
+        t.press("xorez_hint_off");
         t.key(ENTER);
         t.press("cat not");
         t.settle_for(400);
@@ -714,9 +714,9 @@ every! {
         t.key(CLEAR);
         // Nothing of ours is left in the shell.
         t.press(match shell {
-            Shell::Fish => "functions -a -n | string match '*slash_hint*' | count",
-            Shell::Zsh => "print -l ${(k)functions[(I)*slash_hint*]} | grep -c slash",
-            Shell::Bash => "bind -p | grep -c slash",
+            Shell::Fish => "functions -a -n | string match '*xorez_hint*' | count",
+            Shell::Zsh => "print -l ${(k)functions[(I)*xorez_hint*]} | grep -c xorez",
+            Shell::Bash => "bind -p | grep -c xorez",
         });
         t.key(ENTER);
         t.see("no functions", |t| t.lines().iter().any(|line| line == "0"));
@@ -881,7 +881,7 @@ fn bash_with_the_included_blesh() {
     let mut t = use_blesh(&sandbox);
     // What it saves goes into your home folder, also when that has no .cache yet.
     assert!(sandbox.path(".cache/blesh").is_dir());
-    assert!(!sandbox.env().root().join("share/slash-hint/blesh/cache.d").exists());
+    assert!(!sandbox.env().root().join("share/xorez-hint/blesh/cache.d").exists());
     // Nothing but the grey text is added: no marks after a command that fails.
     t.press("false\r");
     t.settle_for(500);
@@ -915,7 +915,7 @@ fn bash_with_the_included_blesh() {
     t.press("echo still here\r");
     t.see("the answer", |t| t.text().contains("\nstill here"));
     // And off is off, without a word.
-    t.press("slash_hint_off\r");
+    t.press("xorez_hint_off\r");
     t.settle_for(500);
     t.press("git st");
     t.settle_for(800);
@@ -939,14 +939,14 @@ fn bash_with_the_included_blesh_in_vi_mode() {
 #[test]
 fn bash_with_a_blesh_of_your_own() {
     let sandbox = started();
-    let blesh = sandbox.env().root().join("share/slash-hint/blesh/ble.sh");
+    let blesh = sandbox.env().root().join("share/xorez-hint/blesh/ble.sh");
     std::fs::create_dir_all(sandbox.path(".cache")).unwrap(); // or it writes next to itself
     prepare(&sandbox, Shell::Bash, &format!("source '{}' --noattach\nmine=1", blesh.display()));
     let settings = sandbox.read(".bashrc") + "\n[[ ${BLE_VERSION-} ]] && ble-attach\n";
     // Also when the included one was chosen before.
     sandbox.write(".bashrc", &settings.replace("bash'; fi", "bash' blesh; fi"));
     let mut t = use_blesh(&sandbox);
-    t.press("echo ${_slash_hint_blesh:-yours}\r");
+    t.press("echo ${_xorez_hint_blesh:-yours}\r");
     t.see("the answer", |t| t.text().contains("\nyours"));
 }
 

@@ -1,4 +1,4 @@
-//! Completions the shells already have, for the many commands Slash Hint has no file
+//! Completions the shells already have, for the many commands Xorez Hint has no file
 //! for.
 //!
 //! fish and bash-completion are asked in a separate process that is stopped when it
@@ -56,7 +56,7 @@ impl Native {
             && self.env.system.join("usr/share/bash-completion").is_dir()
         {
             let mut command = Command::new(bash);
-            command.args(["--norc", "--noprofile", "-c", BASH, "slash-hint", &ctx.place.cwd, line]);
+            command.args(["--norc", "--noprofile", "-c", BASH, "xorez-hint", &ctx.place.cwd, line]);
             command.args(&ctx.words).arg(&ctx.prefix);
             ways.push(command);
         }

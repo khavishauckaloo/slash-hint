@@ -1,4 +1,4 @@
-//! The SQLite file with what Slash Hint has learned.
+//! The SQLite file with what Xorez Hint has learned.
 //!
 //! Writes are collected and saved together, because a disk write for every command
 //! would be wasteful. The file is readable by you only.

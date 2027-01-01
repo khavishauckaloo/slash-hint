@@ -1,5 +1,5 @@
-use slash_hint::core::quoting::{escape, printable};
-use slash_hint::core::tokenizer::{Kind, Shell, tokenize};
+use xorez_hint::core::quoting::{escape, printable};
+use xorez_hint::core::tokenizer::{Kind, Shell, tokenize};
 
 fn words(text: &str, shell: Shell) -> Vec<String> {
     let tokens = tokenize(text, shell).into_iter();

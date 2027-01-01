@@ -1048,35 +1048,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
 
 [[package]]
-name = "slash-hint"
-version = "1.0.1"
-dependencies = [
- "alacritty_terminal",
- "glob",
- "nix",
- "regex",
- "rusqlite",
- "serde_json",
- "tempfile",
- "toml",
- "unicode-width",
-]
-
-[[package]]
-name = "slash-hint-window"
-version = "1.0.1"
-dependencies = [
- "gdk4-x11",
- "glib-build-tools",
- "glib-unix",
- "gtk4",
- "libadwaita",
- "serde_json",
- "slash-hint",
- "x11rb",
-]
-
-[[package]]
 name = "smallvec"
 version = "1.16.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1386,6 +1357,35 @@ name = "x11rb-protocol"
 version = "0.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "acf4d1bc32aa46eec18caa634ec3cf4c05bfa151f12b93b510b15190f69a1ca8"
+
+[[package]]
+name = "xorez-hint"
+version = "1.0.0"
+dependencies = [
+ "alacritty_terminal",
+ "glob",
+ "nix",
+ "regex",
+ "rusqlite",
+ "serde_json",
+ "tempfile",
+ "toml",
+ "unicode-width",
+]
+
+[[package]]
+name = "xorez-hint-window"
+version = "1.0.0"
+dependencies = [
+ "gdk4-x11",
+ "glib-build-tools",
+ "glib-unix",
+ "gtk4",
+ "libadwaita",
+ "serde_json",
+ "x11rb",
+ "xorez-hint",
+]
 
 [[package]]
 name = "zmij"

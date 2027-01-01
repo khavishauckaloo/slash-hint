@@ -7,9 +7,9 @@ use std::path::Path;
 
 use regex::Regex;
 use serde_json::Value;
-use slash_hint::VERSION;
-use slash_hint::utils::config::{SECTIONS, Settings, check};
 use toml::Table;
+use xorez_hint::VERSION;
+use xorez_hint::utils::config::{SECTIONS, Settings, check};
 
 use crate::support::{ROOT, Sandbox};
 
@@ -87,8 +87,8 @@ fn the_website_details_point_at_real_files() {
 #[test]
 fn every_download_is_a_file_that_is_released() {
     let release = read(".github/workflows/release.yml");
-    let published = found(r"dist/(slash-hint_\w+\.deb)", &release);
-    assert_eq!(published, ["slash-hint_amd64.deb", "slash-hint_arm64.deb"]);
+    let published = found(r"dist/(xorez-hint_\w+\.deb)", &release);
+    assert_eq!(published, ["xorez-hint_amd64.deb", "xorez-hint_arm64.deb"]);
     for name in ["README.md", "project-store.json"] {
         let links = found(r"releases/latest/download/([\w.-]+)", &read(name));
         assert_eq!(links, published, "{name}");
@@ -128,7 +128,7 @@ fn every_setting_is_in_the_readme() {
 // --- the list in TESTING.md ------------------------------------------------------------------
 
 /// The tests by area: the file, the title and what it covers.
-const AREAS: [(&str, &str, &str); 15] = [
+const AREAS: [(&str, &str, &str); 16] = [
     (
         "tokenizer",
         "Splitting the line",
@@ -146,7 +146,7 @@ const AREAS: [(&str, &str, &str); 15] = [
     ("sources", "Other sources", "Git, ssh, services, projects and the shells' own completions"),
     ("protocol", "Protocol", "Bad messages, other users, many shells and crashes"),
     ("daemon", "Daemon", "Reloading, full and hanging disks, slow sources and closed shells"),
-    ("commands", "Commands", "Every slash-hint command and every check of doctor"),
+    ("commands", "Commands", "Every xorez-hint command and every check of doctor"),
     ("popup", "The list", "Keys, mouse, small terminals and a daemon that leaves"),
     (
         "window",
@@ -154,6 +154,7 @@ const AREAS: [(&str, &str, &str); 15] = [
         "Its place, the mouse, scrolling, and xterm from the first key to the last",
     ),
     ("shells", "Real shells", "Typing into fish, zsh and bash and looking at the screen"),
+    ("migrate", "The old name", "Settings and shell lines from before the rename"),
     ("speed", "Speed", "Large histories, large folders and many programs"),
     ("project", "Documentation", "Links, pictures, the version and the list of commands"),
 ];

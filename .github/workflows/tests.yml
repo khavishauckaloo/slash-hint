@@ -31,7 +31,7 @@ jobs:
     container: ubuntu:26.04
     timeout-minutes: 45
     steps:
-      - name: Install what Slash Hint and the tests need
+      - name: Install what Xorez Hint and the tests need
         run: |
           apt-get update
           apt-get install -y --no-install-recommends \
@@ -108,26 +108,26 @@ jobs:
         run: |
           apt-get update
           apt-get install -y --no-install-recommends ./dist/*.deb procps
-          slash-hint --version
-          slash-hint start
-          slash-hint explain "git ch" | grep checkout
-          slash-hint setup --blesh
+          xorez-hint --version
+          xorez-hint start
+          xorez-hint explain "git ch" | grep checkout
+          xorez-hint setup --blesh
           grep "adapter.bash' blesh" ~/.bashrc
-          slash-hint uninstall --yes
-          slash-hint start
+          xorez-hint uninstall --yes
+          xorez-hint start
       - name: Update it while the daemon runs
         run: |
-          before="$(slash-hint status --json | grep '"pid"')"
+          before="$(xorez-hint status --json | grep '"pid"')"
           dpkg -i ./dist/*.deb
           sleep 2
-          test "$(slash-hint status --json | grep '"pid"')" = "$before"
+          test "$(xorez-hint status --json | grep '"pid"')" = "$before"
       - name: Remove it
         run: |
-          apt-get remove -y slash-hint
-          test ! -e /usr/share/slash-hint
-          test ! -e /usr/bin/slash-hint
+          apt-get remove -y xorez-hint
+          test ! -e /usr/share/xorez-hint
+          test ! -e /usr/bin/xorez-hint
           sleep 1
-          if pgrep -f '^/usr/bin/slash-hint'; then exit 1; fi
+          if pgrep -f '^/usr/bin/xorez-hint'; then exit 1; fi
 
   # An ordinary user without extra rights, with the Rust that Ubuntu has.
   source:
@@ -150,22 +150,22 @@ jobs:
       - name: Add a user
         run: |
           useradd --create-home --shell /bin/bash tester
-          cp -r . /home/tester/slash-hint
-          chown -R tester /home/tester/slash-hint
+          cp -r . /home/tester/xorez-hint
+          chown -R tester /home/tester/xorez-hint
       - name: Install, set up and uninstall
         run: |
           su - tester -c '
             set -e
             cp ~/.bashrc before
-            cd slash-hint
+            cd xorez-hint
             bash scripts/install.sh
-            ~/.local/bin/slash-hint setup --shell bash
-            grep -q slash-hint ~/.bashrc
-            ~/.local/bin/slash-hint doctor
+            ~/.local/bin/xorez-hint setup --shell bash
+            grep -q xorez-hint ~/.bashrc
+            ~/.local/bin/xorez-hint doctor
             bash scripts/uninstall.sh
             cmp ~/before ~/.bashrc
-            test ! -e ~/.local/bin/slash-hint
-            test ! -e ~/.local/share/slash-hint'
+            test ! -e ~/.local/bin/xorez-hint
+            test ! -e ~/.local/share/xorez-hint'
 
   lint:
     name: Lint

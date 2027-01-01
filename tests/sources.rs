@@ -6,16 +6,16 @@ use std::path::Path;
 use std::thread::sleep;
 use std::time::{Duration, Instant};
 
-use slash_hint::core::candidate::{Candidate, Kind};
-use slash_hint::core::context::{Context, Place, analyse};
-use slash_hint::core::engine::Engine;
-use slash_hint::sources::contextual::{branches, git_folder};
-use slash_hint::sources::history::Run;
-use slash_hint::sources::native::{Native, candidates};
-use slash_hint::utils::config::Settings;
-use slash_hint::utils::env::Env;
-use slash_hint::utils::platform::{distribution, shell_version};
-use slash_hint::utils::process::Stop;
+use xorez_hint::core::candidate::{Candidate, Kind};
+use xorez_hint::core::context::{Context, Place, analyse};
+use xorez_hint::core::engine::Engine;
+use xorez_hint::sources::contextual::{branches, git_folder};
+use xorez_hint::sources::history::Run;
+use xorez_hint::sources::native::{Native, candidates};
+use xorez_hint::utils::config::Settings;
+use xorez_hint::utils::env::Env;
+use xorez_hint::utils::platform::{distribution, shell_version};
+use xorez_hint::utils::process::Stop;
 
 use crate::support::{Sandbox, make_program, wait_until};
 

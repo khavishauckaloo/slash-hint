@@ -2,15 +2,15 @@
 members = ["window"]
 
 [workspace.package]
-version = "1.0.1"
+version = "1.0.0"
 edition = "2024"
 rust-version = "1.93"
 license = "Apache-2.0"
 authors = ["Khavish Auckaloo <a.khavish.personal@gmail.com>"]
-repository = "https://github.com/khavishauckaloo/slash-hint"
+repository = "https://github.com/khavishauckaloo/xorez-hint"
 
 [package]
-name = "slash-hint"
+name = "xorez-hint"
 description = "Command suggestions for the terminal you already use"
 version.workspace = true
 edition.workspace = true
@@ -22,10 +22,10 @@ publish = false
 autotests = false
 
 [lib]
-name = "slash_hint"
+name = "xorez_hint"
 
 [[bin]]
-name = "slash-hint"
+name = "xorez-hint"
 path = "src/main.rs"
 
 [[test]]

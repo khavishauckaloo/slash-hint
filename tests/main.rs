@@ -7,6 +7,7 @@ mod corrections;
 mod daemon;
 mod filesystem;
 mod history;
+mod migrate;
 mod popup;
 mod project;
 mod protocol;

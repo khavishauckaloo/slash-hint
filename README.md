@@ -1,15 +1,15 @@
 <p align="center">
-  <img src=".github/icon.png" width="128" alt="Slash Hint icon">
+  <img src=".github/icon.png" width="128" alt="Xorez Hint icon">
 </p>
 
-<h1 align="center">Slash Hint</h1>
+<h1 align="center">Xorez Hint</h1>
 
 <p align="center"><i>Your shell, a few keys ahead.</i></p>
 
 <p align="center">
-  <a href="https://github.com/khavishauckaloo/slash-hint/actions/workflows/tests.yml"><img src="https://github.com/khavishauckaloo/slash-hint/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
-  <a href="https://github.com/khavishauckaloo/slash-hint/releases/latest"><img src="https://img.shields.io/github/v/release/khavishauckaloo/slash-hint?color=4682b4" alt="Latest release"></a>
-  <a href="https://github.com/khavishauckaloo/slash-hint/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="Apache License 2.0"></a>
+  <a href="https://github.com/khavishauckaloo/xorez-hint/actions/workflows/tests.yml"><img src="https://github.com/khavishauckaloo/xorez-hint/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <a href="https://github.com/khavishauckaloo/xorez-hint/releases/latest"><img src="https://img.shields.io/github/v/release/khavishauckaloo/xorez-hint?color=4682b4" alt="Latest release"></a>
+  <a href="https://github.com/khavishauckaloo/xorez-hint/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue" alt="Apache License 2.0"></a>
   <img src="https://img.shields.io/badge/platform-Linux-lightgrey" alt="Linux">
 </p>
 
@@ -20,7 +20,7 @@
   &nbsp;&middot;&nbsp;
   <a href="#features"><b>Features</b></a>
   &nbsp;&middot;&nbsp;
-  <a href="https://github.com/khavishauckaloo/slash-hint/releases"><b>Releases</b></a>
+  <a href="https://github.com/khavishauckaloo/xorez-hint/releases"><b>Releases</b></a>
   &nbsp;&middot;&nbsp;
   <a href="TESTING.md"><b>Testing</b></a>
   &nbsp;&middot;&nbsp;
@@ -49,7 +49,7 @@
 
 ## What it does
 
-Slash Hint finishes your commands. It shows the rest of the line in grey while
+Xorez Hint finishes your commands. It shows the rest of the line in grey while
 you type, and lists what can come next when you press `Tab`. It works in fish,
 zsh and bash, inside the terminal you already use.
 
@@ -57,10 +57,10 @@ It learns from what you run, on your computer only. It never runs anything for
 you, and if it stops, your shell carries on without it.
 
 It has the same dark look as [my website](https://khavishauckaloo.github.io) and
-[Slash Terminal](https://github.com/khavishauckaloo/slash-terminal), which is
+[Xorez Terminal](https://github.com/khavishauckaloo/xorez-terminal), which is
 the terminal in the pictures. You do not need that one to use it.
 
-[Watch a short demo](docs/demo.mp4) (33 seconds, no sound).
+[Watch a short demo](docs/demo.mp4) (31 seconds, no sound).
 
 ## Systems tested
 
@@ -88,21 +88,21 @@ Download the one for your computer. `dpkg --print-architecture` says which it is
 
 | Computer | Package |
 |---|---|
-| Intel or AMD, 64-bit | [slash-hint_amd64.deb](https://github.com/khavishauckaloo/slash-hint/releases/latest/download/slash-hint_amd64.deb) |
-| ARM, 64-bit | [slash-hint_arm64.deb](https://github.com/khavishauckaloo/slash-hint/releases/latest/download/slash-hint_arm64.deb) |
+| Intel or AMD, 64-bit | [xorez-hint_amd64.deb](https://github.com/khavishauckaloo/xorez-hint/releases/latest/download/xorez-hint_amd64.deb) |
+| ARM, 64-bit | [xorez-hint_arm64.deb](https://github.com/khavishauckaloo/xorez-hint/releases/latest/download/xorez-hint_arm64.deb) |
 
 Then, in the folder it is in:
 
 ```bash
-sudo apt install ./slash-hint_$(dpkg --print-architecture).deb
-slash-hint setup
+sudo apt install ./xorez-hint_$(dpkg --print-architecture).deb
+xorez-hint setup
 ```
 
 ### From source
 
 ```bash
-git clone https://github.com/khavishauckaloo/slash-hint.git
-cd slash-hint
+git clone https://github.com/khavishauckaloo/xorez-hint.git
+cd xorez-hint
 bash scripts/install.sh
 ```
 
@@ -110,25 +110,25 @@ This builds it and installs it for your user only, without a password. It needs 
 compiler and Rust 1.93 or newer. Ubuntu 26.04 has both:
 `sudo apt install build-essential cargo`. Use one method or the other, not both.
 
-`slash-hint setup` shows the lines it would add to each shell and asks before
+`xorez-hint setup` shows the lines it would add to each shell and asks before
 adding them. Then open a new terminal.
 
 ### Grey text in bash
 
 Bash cannot show grey text by itself. [ble.sh](https://github.com/akinomyoga/ble.sh)
-can, so a copy of it comes with Slash Hint, and `setup` asks if you want it. If you
+can, so a copy of it comes with Xorez Hint, and `setup` asks if you want it. If you
 said no and changed your mind:
 
 ```bash
-slash-hint setup --blesh
+xorez-hint setup --blesh
 ```
 
 ble.sh takes over the line you type on, and new terminals take about half a second longer
 to open. Its other features, such as colours while you type, are off unless you turn them on
 in `~/.blerc`. If you already use your own ble.sh, that one is kept.
 
-To go back to plain bash, run `slash-hint setup --remove --shell bash`, then
-`slash-hint setup --shell bash`.
+To go back to plain bash, run `xorez-hint setup --remove --shell bash`, then
+`xorez-hint setup --shell bash`.
 
 ## Getting started
 
@@ -199,7 +199,7 @@ lately or used in the same folder comes first.
 
 ### Shows its reasons
 
-`slash-hint explain` prints what a line would get, with the score of each.
+`xorez-hint explain` prints what a line would get, with the score of each.
 
 <p align="center">
   <img src="docs/screenshots/explain.png" alt="Suggestions for git p with their scores">
@@ -234,7 +234,7 @@ keys above are, and do what they did before when there is nothing to take.
 ## Command line
 
 ```
-slash-hint <command>
+xorez-hint <command>
 ```
 
 | Command | What it does |
@@ -253,13 +253,13 @@ slash-hint <command>
 | `uninstall` | Remove it |
 | `--version`, `--help` | Print and exit |
 
-`slash_hint_off` turns it off in the shell you are in, until you open a new one.
+`xorez_hint_off` turns it off in the shell you are in, until you open a new one.
 
 ## Settings
 
 There is no need for a settings file. To change something, create
-`~/.config/slash-hint/config.toml` with only the lines you want, then run
-`slash-hint reload`.
+`~/.config/xorez-hint/config.toml` with only the lines you want, then run
+`xorez-hint reload`.
 
 ```toml
 [suggestions]
@@ -297,7 +297,7 @@ acceptance = 0.10
 **The popup as a window.** With `renderer = "gtk"` the list is a small GTK window
 next to the cursor. This works on X11, in terminals that set `WINDOWID`. Wayland
 does not tell a program where other windows are, so there the list is drawn in
-the terminal, and `slash-hint doctor` says so. It needs:
+the terminal, and `xorez-hint doctor` says so. It needs:
 
 ```bash
 sudo apt install libgtk-4-1 libadwaita-1-0 librsvg2-common
@@ -307,6 +307,9 @@ If you build it yourself, install `libgtk-4-dev` and `libadwaita-1-dev` first.
 
 ## Updating
 
+**Coming from Slash Hint?** Install the Xorez Hint package, run `xorez-hint setup`
+once and open a new terminal. Your settings and what it learned are kept.
+
 Install the newer `.deb` the same way. The daemon restarts by itself. Open a new
 terminal to get the new keys as well.
 
@@ -314,13 +317,13 @@ From source, run `git pull`, then `bash scripts/install.sh` again.
 
 ## Troubleshooting
 
-Start with `slash-hint doctor`.
+Start with `xorez-hint doctor`.
 
 | Problem | Fix |
 |---|---|
 | Nothing happens in a terminal that was already open | Open a new one |
-| No grey text in bash | Run `slash-hint setup --blesh`, then open a new terminal |
-| `Tab` in bash does the old thing | Something later in `~/.bashrc` sets `Tab`. Move the Slash Hint lines to the end |
+| No grey text in bash | Run `xorez-hint setup --blesh`, then open a new terminal |
+| `Tab` in bash does the old thing | Something later in `~/.bashrc` sets `Tab`. Move the Xorez Hint lines to the end |
 | Two grey texts in zsh | A plugin other than zsh-autosuggestions draws there too. Turn one of them off. zsh-autosuggestions is paused by itself |
 | Grey text stays on the old line after `Ctrl+C` in zsh | It was never part of the command. zsh does not say when a line is dropped |
 | Grey text stops at the edge in fish | Press `Right` to see all of it |
@@ -330,28 +333,28 @@ Start with `slash-hint doctor`.
 
 | What | Where |
 |---|---|
-| Commands you ran, how often, when and in which folder | `~/.local/state/slash-hint/slash-hint.db` |
-| Copies of shell files made by `slash-hint setup` | `~/.local/state/slash-hint/backups/` |
-| Requests between shell and daemon, in memory only | `$XDG_RUNTIME_DIR/slash-hint/` |
+| Commands you ran, how often, when and in which folder | `~/.local/state/xorez-hint/xorez-hint.db` |
+| Copies of shell files made by `xorez-hint setup` | `~/.local/state/xorez-hint/backups/` |
+| Requests between shell and daemon, in memory only | `$XDG_RUNTIME_DIR/xorez-hint/` |
 
 Only you can read these files. A command that looks as if it holds a password,
 key or token is not stored at all, and neither is one that starts with a space.
 The text of git commit messages is cut off before storing.
 
 No filter recognises every secret. If you type them on the command line, use
-`slash-hint privacy on` first, or add a pattern to `exclude`.
+`xorez-hint privacy on` first, or add a pattern to `exclude`.
 [docs/security.md](docs/security.md) has the details.
 
 ## Uninstalling
 
 ```bash
-slash-hint uninstall             # gives your shell files back as they were
-sudo apt remove slash-hint       # if you installed the package
+xorez-hint uninstall             # gives your shell files back as they were
+sudo apt remove xorez-hint       # if you installed the package
 ```
 
 What it learned is kept. Add `--purge` to the first command to delete that too.
 ble.sh keeps its own files in `~/.cache/blesh` and `~/.local/state/blesh`, which you can
-delete if you used it only through Slash Hint.
+delete if you used it only through Xorez Hint.
 
 ## For developers
 
@@ -372,6 +375,8 @@ bash tools/test.sh --quick       # the tests that need no shell
 bash tools/test.sh fish          # those with "fish" in the name
 bash scripts/build-deb.sh        # build dist/*.deb
 ```
+
+Part of Xorez. Built by [Khavish Auckaloo](https://khavishauckaloo.github.io).
 
 ## License
 

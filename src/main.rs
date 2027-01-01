@@ -1,18 +1,18 @@
-//! Where every slash-hint command starts.
+//! Where every xorez-hint command starts.
 
 use std::env::args_os;
 use std::io::{Write, stdout};
 use std::os::unix::process::CommandExt;
 use std::process::{Command, exit};
 
-use slash_hint::cli;
-use slash_hint::communication::protocol::{to_bytes, to_characters};
-use slash_hint::core::tokenizer::Shell;
-use slash_hint::ui::controller::{self, End, Options};
-use slash_hint::ui::window;
-use slash_hint::utils::config;
-use slash_hint::utils::env::Env;
-use slash_hint::utils::paths::Paths;
+use xorez_hint::cli;
+use xorez_hint::communication::protocol::{to_bytes, to_characters};
+use xorez_hint::core::tokenizer::Shell;
+use xorez_hint::ui::controller::{self, End, Options};
+use xorez_hint::ui::window;
+use xorez_hint::utils::config;
+use xorez_hint::utils::env::Env;
+use xorez_hint::utils::paths::Paths;
 
 fn main() {
     let env = Env::current();
@@ -32,9 +32,9 @@ fn main() {
 /// The window, for a look without the shells.
 fn ui(env: &Env) -> i32 {
     #[cfg(coverage)]
-    slash_hint::keep_coverage();
+    xorez_hint::keep_coverage();
     let error = Command::new(window::program(env)).exec();
-    eprintln!("slash-hint: the window does not start: {error}");
+    eprintln!("xorez-hint: the window does not start: {error}");
     1
 }
 

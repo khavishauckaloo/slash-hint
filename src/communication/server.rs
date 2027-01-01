@@ -211,7 +211,7 @@ impl Daemon {
             daemon.import_history(false);
         }
         daemon.welcome_back();
-        info!("Slash Hint {VERSION} is ready, {} commands known", daemon.engine.index.len());
+        info!("Xorez Hint {VERSION} is ready, {} commands known", daemon.engine.index.len());
         Ok(daemon)
     }
 
@@ -850,7 +850,7 @@ fn open_database(paths: &Paths) -> Result<Database, Refusal> {
             Err(error) => error,
         },
         Err(Trouble::Newer) => {
-            let text = "the database was made by a newer version of Slash Hint";
+            let text = "the database was made by a newer version of Xorez Hint";
             return Err(Refusal::Broken(text.into()));
         }
         Err(Trouble::Broken(error)) => error,
@@ -860,9 +860,9 @@ fn open_database(paths: &Paths) -> Result<Database, Refusal> {
         "the database cannot be used ({}); starting a new one, the old one is kept",
         kind(&error)
     );
-    fs::rename(&path, paths.state.join(format!("slash-hint.db.damaged-{}", now() as i64)))?;
+    fs::rename(&path, paths.state.join(format!("xorez-hint.db.damaged-{}", now() as i64)))?;
     for tail in ["-wal", "-shm"] {
-        let _ = fs::remove_file(paths.state.join(format!("slash-hint.db{tail}")));
+        let _ = fs::remove_file(paths.state.join(format!("xorez-hint.db{tail}")));
     }
     Database::open(&path).map_err(|error| Refusal::Broken(format!("{error:?}")))
 }

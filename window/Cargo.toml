@@ -1,6 +1,6 @@
 [package]
-name = "slash-hint-window"
-description = "The window of Slash Hint, for terminals on X11"
+name = "xorez-hint-window"
+description = "The window of Xorez Hint, for terminals on X11"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -15,7 +15,7 @@ gdk4-x11 = "0.11"
 glib-unix = "0.22"
 gtk = { package = "gtk4", version = "0.11", features = ["v4_12"] }
 serde_json = "1"
-slash-hint = { path = ".." }
+xorez-hint = { path = ".." }
 x11rb = "0.14"
 
 [build-dependencies]

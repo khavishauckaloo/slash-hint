@@ -6,10 +6,10 @@ use std::fs;
 use std::path::Path;
 use std::time::Instant;
 
-use slash_hint::core::context::{Place, analyse};
-use slash_hint::core::engine::{Engine, now};
-use slash_hint::core::tokenizer::Shell;
-use slash_hint::sources::history::Rows;
+use xorez_hint::core::context::{Place, analyse};
+use xorez_hint::core::engine::{Engine, now};
+use xorez_hint::core::tokenizer::Shell;
+use xorez_hint::sources::history::Rows;
 
 use crate::ranking::engine;
 use crate::support::{Sandbox, make_program};
@@ -99,7 +99,7 @@ fn a_large_folder_and_many_programs() {
 fn a_known_command() {
     let made = engine(Path::new("/nonexistent"), &[]);
     let ctx = analyse("systemctl sta", 13, place(Path::new("/"), "/usr/bin"));
-    measure("popup, a command Slash Hint knows", 5.0, 60, || {
+    measure("popup, a command Xorez Hint knows", 5.0, 60, || {
         made.complete(&ctx, Vec::new(), 100);
     });
 }

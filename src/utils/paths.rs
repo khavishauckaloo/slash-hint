@@ -1,4 +1,4 @@
-//! Where Slash Hint keeps things. Every folder it creates is readable by you only.
+//! Where Xorez Hint keeps things. Every folder it creates is readable by you only.
 
 use std::fs::{self, DirBuilder, Permissions};
 use std::io;
@@ -14,7 +14,7 @@ pub fn user() -> u32 {
     getuid().as_raw()
 }
 
-const NAME: &str = "slash-hint";
+const NAME: &str = "xorez-hint";
 
 #[derive(Clone, Debug)]
 pub struct Paths {
@@ -41,7 +41,7 @@ impl Paths {
     }
 
     pub fn database(&self) -> PathBuf {
-        self.state.join("slash-hint.db")
+        self.state.join("xorez-hint.db")
     }
 
     /// While this file exists nothing is learned.

@@ -7,12 +7,12 @@ use std::path::Path;
 use std::sync::Arc;
 use std::time::{Duration, SystemTime};
 
-use slash_hint::core::candidate::Candidate;
-use slash_hint::core::context::{Place, analyse};
-use slash_hint::sources::commands::Registry;
-use slash_hint::sources::filesystem::{Listing, candidates, inspect};
-use slash_hint::sources::programs::Programs;
 use tempfile::TempDir;
+use xorez_hint::core::candidate::Candidate;
+use xorez_hint::core::context::{Place, analyse};
+use xorez_hint::sources::commands::Registry;
+use xorez_hint::sources::filesystem::{Listing, candidates, inspect};
+use xorez_hint::sources::programs::Programs;
 
 use crate::support::{as_nobody, make_program};
 

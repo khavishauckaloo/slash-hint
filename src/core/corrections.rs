@@ -1,7 +1,7 @@
 //! Find the word that was meant: "gti stauts" becomes "git status".
 //!
 //! Only a word that cannot be right is touched: a command the shell would not find, a
-//! subcommand Slash Hint knows the command does not have, or a folder that is not
+//! subcommand Xorez Hint knows the command does not have, or a folder that is not
 //! there. The line is offered, never changed by itself.
 
 use std::collections::HashSet;

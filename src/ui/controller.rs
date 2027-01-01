@@ -24,7 +24,7 @@ use crate::utils::paths::Paths;
 use crate::utils::platform::truecolor;
 use crate::utils::signals::Signals;
 
-/// How it ended. After NoDaemon and Nothing the shell does what Tab did before Slash
+/// How it ended. After NoDaemon and Nothing the shell does what Tab did before Xorez
 /// Hint.
 #[derive(Debug, PartialEq)]
 pub enum End {

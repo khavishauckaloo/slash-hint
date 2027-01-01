@@ -2,15 +2,15 @@ use std::fs;
 use std::os::unix::fs::symlink;
 use std::path::Path;
 
-use slash_hint::core::candidate::{Candidate, Kind, Source, fit};
-use slash_hint::core::confidence::confidence;
-use slash_hint::core::context::{Context, Place, analyse};
-use slash_hint::core::engine::{Engine, HISTORY_ROWS, now};
-use slash_hint::core::ranking::{DAY, Ranker, recency};
-use slash_hint::core::tokenizer::Shell;
-use slash_hint::sources::history::Run;
-use slash_hint::utils::config::{self, Settings, Weights};
-use slash_hint::utils::env::Env;
+use xorez_hint::core::candidate::{Candidate, Kind, Source, fit};
+use xorez_hint::core::confidence::confidence;
+use xorez_hint::core::context::{Context, Place, analyse};
+use xorez_hint::core::engine::{Engine, HISTORY_ROWS, now};
+use xorez_hint::core::ranking::{DAY, Ranker, recency};
+use xorez_hint::core::tokenizer::Shell;
+use xorez_hint::sources::history::Run;
+use xorez_hint::utils::config::{self, Settings, Weights};
+use xorez_hint::utils::env::Env;
 
 fn one(text: &str) -> Candidate {
     let line = (text.to_owned(), text.len());
@@ -128,7 +128,7 @@ fn duplicates_are_merged() {
     let rows = ranker().rank(vec![history, known.clone()], |_| (0.0, 0.0));
     assert_eq!((rows.len(), rows[0].text.as_str(), rows[0].count), (1, "status", 9.0));
     assert!(rows[0].ran && rows[0].description == "Show changes");
-    // Slash Hint knows more about it than the shell.
+    // Xorez Hint knows more about it than the shell.
     let rows = ranker().rank(vec![known, shell], |_| (0.0, 0.0));
     assert_eq!((rows.len(), rows[0].source), (1, Source::Metadata));
 }
@@ -307,9 +307,9 @@ fn bad_settings_are_reported_and_defaults_used() {
     let (settings, problems) = config::check(&text.parse().unwrap());
     assert_eq!(problems.len(), 12, "{problems:#?}");
     for problem in [
-        "[colours] is not a section Slash Hint knows",
+        "[colours] is not a section Xorez Hint knows",
         "suggestions.min_chars should be a whole number",
-        "suggestions.typo is not a setting Slash Hint knows",
+        "suggestions.typo is not a setting Xorez Hint knows",
         "suggestions.ghost should be a true or false",
         "suggestions.min_confidence should be between 0 and 1",
         "popup.renderer should be one of: terminal, gtk, auto",

@@ -5,8 +5,8 @@ use std::thread;
 
 use nix::sys::signal::Signal;
 use serde_json::{Value, json};
-use slash_hint::communication::protocol::{Body, request, to_bytes, to_characters};
-use slash_hint::utils::paths::{is_private, make_private, user};
+use xorez_hint::communication::protocol::{Body, request, to_bytes, to_characters};
+use xorez_hint::utils::paths::{is_private, make_private, user};
 
 use crate::support::{Done, Sandbox, wait_until};
 
@@ -202,9 +202,9 @@ fn it_starts_again_after_a_crash() {
 #[test]
 fn a_damaged_database_is_put_aside() {
     let mut sandbox = Sandbox::new();
-    let state = ".local/state/slash-hint";
-    sandbox.write(&format!("{state}/slash-hint.db"), &"this is not a database ".repeat(500));
-    sandbox.write(&format!("{state}/slash-hint.db-wal"), "x");
+    let state = ".local/state/xorez-hint";
+    sandbox.write(&format!("{state}/xorez-hint.db"), &"this is not a database ".repeat(500));
+    sandbox.write(&format!("{state}/xorez-hint.db-wal"), "x");
     sandbox.start();
     assert!(sandbox.ask(Value::Null).unwrap()["commands"].as_i64().unwrap() > 0);
     let names = fs::read_dir(sandbox.path(state)).unwrap().flatten().map(|entry| entry.file_name());
@@ -249,7 +249,7 @@ fn learning_privacy_and_clearing() {
     sandbox.start();
     assert_eq!(known(&sandbox), 0); // the shell history is not imported again
     sandbox.stop(Signal::SIGTERM);
-    let files = fs::read_dir(sandbox.path(".local/state/slash-hint")).unwrap().flatten();
+    let files = fs::read_dir(sandbox.path(".local/state/xorez-hint")).unwrap().flatten();
     let mut all = sandbox.log();
     for file in files {
         all += &String::from_utf8_lossy(&fs::read(file.path()).unwrap());

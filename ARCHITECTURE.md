@@ -14,7 +14,7 @@ flowchart TD
     T --> W[GTK window, optional]
     D[daemon] --> E[engine]
     E --> S[history, files, programs, command files, git, ssh, ...]
-    D --> Q[(slash-hint.db)]
+    D --> Q[(xorez-hint.db)]
 ```
 
 ## A key press
@@ -47,6 +47,7 @@ A newer request from the same shell cancels an older one.
 | `shell/` | The adapter of each shell, in its own language |
 | `vendor/` | ble.sh, which bash needs for grey text |
 | `src/ui/` | The popup: `controller.rs` runs it, `terminal.rs` and `window.rs` show it |
+| `src/migrate.rs` | Carries settings and shell lines over from the old name |
 | `window/` | The GTK window, a program of its own |
 | `tests/` | See [TESTING.md](TESTING.md) |
 
@@ -119,7 +120,7 @@ Typical times on a small two-core machine:
 | SQLite | Built into the program | One file to install, and the same version everywhere |
 | Knowledge about commands | TOML files | A new command needs no code |
 | A command that may hold a secret | Dropped whole | Cutting out the right part is easy to get wrong |
-| Colours | Fixed | One look, the same as the website and Slash Terminal |
+| Colours | Fixed | One look, the same as the website and Xorez Terminal |
 
 ## Known limits
 

@@ -1,4 +1,4 @@
-//! Turning Slash Hint on and off in a shell's own settings.
+//! Turning Xorez Hint on and off in a shell's own settings.
 //!
 //! Nothing is changed without being asked for, and removing it gives back the file
 //! exactly as it was, byte for byte, unless you edited it yourself in between.
@@ -20,8 +20,8 @@ use crate::utils::paths::Paths;
 use crate::utils::platform::{Version, shell_version};
 use crate::utils::process::{Stop, capture};
 
-pub const BEGIN: &str = "# >>> slash-hint >>>";
-pub const END: &str = "# <<< slash-hint <<<";
+pub const BEGIN: &str = "# >>> xorez-hint >>>";
+pub const END: &str = "# <<< xorez-hint <<<";
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum State {
@@ -33,7 +33,7 @@ pub enum State {
     Outdated,
 }
 
-/// Something Slash Hint can do in a shell. `missing` says why not.
+/// Something Xorez Hint can do in a shell. `missing` says why not.
 pub struct Feature {
     pub name: &'static str,
     pub missing: Option<&'static str>,
@@ -41,7 +41,7 @@ pub struct Feature {
 
 pub struct Integration<'a> {
     pub shell: Shell,
-    /// Load the ble.sh that comes with Slash Hint, which bash needs for grey text.
+    /// Load the ble.sh that comes with Xorez Hint, which bash needs for grey text.
     pub blesh: bool,
     env: &'a Env,
 }
@@ -72,7 +72,7 @@ impl Integration<'_> {
 
     /// The file the shell reads.
     pub fn adapter(&self) -> PathBuf {
-        self.env.root().join("share/slash-hint").join(format!("adapter.{}", self.name()))
+        self.env.root().join("share/xorez-hint").join(format!("adapter.{}", self.name()))
     }
 
     /// The file that is changed.
@@ -80,21 +80,21 @@ impl Integration<'_> {
         match self.shell {
             // fish loads every file in conf.d, so config.fish is left alone.
             Shell::Fish => {
-                self.env.folder("XDG_CONFIG_HOME", ".config").join("fish/conf.d/slash-hint.fish")
+                self.env.folder("XDG_CONFIG_HOME", ".config").join("fish/conf.d/xorez-hint.fish")
             }
             Shell::Zsh => self.env.folder("ZDOTDIR", "").join(".zshrc"),
             Shell::Bash => self.env.home().join(".bashrc"),
         }
     }
 
-    /// What is added. It does nothing if Slash Hint is no longer installed.
+    /// What is added. It does nothing if Xorez Hint is no longer installed.
     pub fn block(&self) -> String {
         let path = self.adapter().to_string_lossy().into_owned();
         let quoted = format!("'{}'", path.replace('\'', r"'\''"));
         let lines = match self.shell {
             Shell::Fish => format!(
-                "set -l slash_hint_adapter '{}'\nstatus is-interactive; \
-                 and test -r $slash_hint_adapter; and source $slash_hint_adapter",
+                "set -l xorez_hint_adapter '{}'\nstatus is-interactive; \
+                 and test -r $xorez_hint_adapter; and source $xorez_hint_adapter",
                 path.replace('\\', r"\\").replace('\'', r"\'")
             ),
             Shell::Zsh => {
@@ -148,7 +148,7 @@ impl Integration<'_> {
             State::Off => return Ok(false),
             State::Broken => {
                 return Err(io::Error::other(format!(
-                    "the Slash Hint block in {} is damaged; remove its lines by hand",
+                    "the Xorez Hint block in {} is damaged; remove its lines by hand",
                     target.display()
                 )));
             }
@@ -218,7 +218,7 @@ impl Integration<'_> {
             }
             Shell::Bash => {
                 let old = unless(version >= (4, 4), "needs bash 4.4 or newer");
-                let plain = "bash needs ble.sh, which is included: slash-hint setup --blesh";
+                let plain = "bash needs ble.sh, which is included: xorez-hint setup --blesh";
                 let has = self.blesh && self.included_blesh().is_file() || self.own_blesh();
                 (old, old.or(unless(has, plain)), old)
             }
@@ -274,7 +274,7 @@ fn write(path: &Path, text: &str) -> io::Result<()> {
     let path = fs::canonicalize(path).unwrap_or(path.into());
     let folder = path.parent().unwrap_or(Path::new("/"));
     fs::create_dir_all(folder)?;
-    let part = folder.join(format!(".slash-hint-{}", std::process::id()));
+    let part = folder.join(format!(".xorez-hint-{}", std::process::id()));
     let bytes: Vec<u8> = text.chars().map(|c| c as u8).collect();
     let mode = fs::metadata(&path).map_or(0o644, |info| info.permissions().mode());
     let done = fs::write(&part, bytes)

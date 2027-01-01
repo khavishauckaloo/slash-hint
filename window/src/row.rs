@@ -3,17 +3,17 @@
 use gtk::pango::EllipsizeMode;
 use gtk::prelude::*;
 use gtk::{Align, Image, Label, ListBoxRow, Orientation};
-use slash_hint::ui::controller::Row;
+use xorez_hint::ui::controller::Row;
 
 fn icon(kind: &str) -> &'static str {
     match kind {
-        "COMMAND" | "SUBCOMMAND" | "EXECUTABLE" => "slash-hint-command-symbolic",
-        "OPTION" => "slash-hint-option-symbolic",
-        "FILE" => "slash-hint-file-symbolic",
-        "DIRECTORY" => "slash-hint-directory-symbolic",
-        "HISTORY" => "slash-hint-history-symbolic",
-        "HOST" => "slash-hint-host-symbolic",
-        _ => "slash-hint-argument-symbolic",
+        "COMMAND" | "SUBCOMMAND" | "EXECUTABLE" => "xorez-hint-command-symbolic",
+        "OPTION" => "xorez-hint-option-symbolic",
+        "FILE" => "xorez-hint-file-symbolic",
+        "DIRECTORY" => "xorez-hint-directory-symbolic",
+        "HISTORY" => "xorez-hint-history-symbolic",
+        "HOST" => "xorez-hint-host-symbolic",
+        _ => "xorez-hint-argument-symbolic",
     }
 }
 

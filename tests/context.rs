@@ -1,6 +1,6 @@
-use slash_hint::core::context::{Context, Kind, Place, analyse};
-use slash_hint::core::tokenizer::Shell;
-use slash_hint::sources::commands::{Node, Registry};
+use xorez_hint::core::context::{Context, Kind, Place, analyse};
+use xorez_hint::core::tokenizer::Shell;
+use xorez_hint::sources::commands::{Node, Registry};
 
 /// The context at the ¦ in the text, or at its end.
 fn at(text: &str) -> Context {

@@ -28,10 +28,10 @@ use nix::pty::{Winsize, openpty};
 use nix::sys::signal::{Signal, kill};
 use nix::unistd::{Pid, setsid};
 use serde_json::Value;
-use slash_hint::communication::client::{Client, Unavailable};
-use slash_hint::core::tokenizer::Shell;
-use slash_hint::utils::env::Env;
-use slash_hint::utils::paths::Paths;
+use xorez_hint::communication::client::{Client, Unavailable};
+use xorez_hint::core::tokenizer::Shell;
+use xorez_hint::utils::env::Env;
+use xorez_hint::utils::paths::Paths;
 
 pub const ROOT: &str = env!("CARGO_MANIFEST_DIR");
 
@@ -48,17 +48,17 @@ fn stage() -> &'static Path {
 
 /// Lay out a copy below a folder.
 pub fn install(to: &Path) {
-    let program = Path::new(env!("CARGO_BIN_EXE_slash-hint"));
-    let window = program.with_file_name("slash-hint-window");
+    let program = Path::new(env!("CARGO_BIN_EXE_xorez-hint"));
+    let window = program.with_file_name("xorez-hint-window");
     let shells = ["bash", "fish", "zsh"].map(|name| {
         let name = format!("adapter.{name}");
-        (Path::new(ROOT).join("shell").join(&name), format!("share/slash-hint/{name}"))
+        (Path::new(ROOT).join("shell").join(&name), format!("share/xorez-hint/{name}"))
     });
     let files = [
-        (program.to_owned(), "bin/slash-hint".to_owned()),
-        (window, "lib/slash-hint/slash-hint-window".to_owned()),
+        (program.to_owned(), "bin/xorez-hint".to_owned()),
+        (window, "lib/xorez-hint/xorez-hint-window".to_owned()),
     ];
-    let shared = to.join("share/slash-hint");
+    let shared = to.join("share/xorez-hint");
     fs::create_dir_all(&shared).unwrap();
     let archive = Path::new(ROOT).join("vendor/blesh.tar.gz");
     let mut unpack = Command::new("tar");
@@ -74,7 +74,7 @@ pub fn install(to: &Path) {
 }
 
 pub fn program() -> PathBuf {
-    stage().join("bin/slash-hint")
+    stage().join("bin/xorez-hint")
 }
 
 pub fn which(name: &str) -> Option<PathBuf> {
@@ -115,7 +115,7 @@ pub struct Sandbox {
 impl Sandbox {
     /// Empty, but for a bash history.
     pub fn new() -> Sandbox {
-        let folder = tempfile::Builder::new().prefix("slash-hint-test-").tempdir().unwrap();
+        let folder = tempfile::Builder::new().prefix("xorez-hint-test-").tempdir().unwrap();
         for name in ["home", "home/work", "run", "bin"] {
             fs::DirBuilder::new().mode(0o700).create(folder.path().join(name)).unwrap();
         }
@@ -156,7 +156,7 @@ impl Sandbox {
     }
 
     pub fn runtime(&self, name: &str) -> PathBuf {
-        self.base().join("run/slash-hint").join(name)
+        self.base().join("run/xorez-hint").join(name)
     }
 
     pub fn write(&self, name: &str, text: &str) -> PathBuf {
@@ -554,7 +554,7 @@ impl Terminal {
 
     /// The name of the selected row.
     pub fn selected(&self) -> String {
-        let chosen = Color::Spec(Rgb { r: 0x24, g: 0x24, b: 0x24 });
+        let chosen = Color::Spec(Rgb { r: 0x2e, g: 0x1f, b: 0x3d });
         for (y, row) in self.rows().iter().enumerate() {
             let edge = row.chars().position(|c| c == '│');
             if let Some(x) = edge.filter(|x| self.cell(y, x + 1).bg == chosen) {

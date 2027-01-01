@@ -6,8 +6,8 @@ use std::time::Duration;
 use nix::sys::signal::{Signal, kill};
 use nix::unistd::Pid;
 use serde_json::{Value, json};
-use slash_hint::ui::controller::Row;
-use slash_hint::ui::terminal::{TerminalView, shorten, width, window};
+use xorez_hint::ui::controller::Row;
+use xorez_hint::ui::terminal::{TerminalView, shorten, width, window};
 
 use crate::support::{
     DOWN, Done, ENTER, ESCAPE, Reply, Sandbox, TAB, Terminal, make_program, pretend, wait,
@@ -64,7 +64,7 @@ fn play(replies: Vec<Reply>) -> Play {
 fn play_with(replies: Vec<Reply>, start: Start) -> Play {
     let mut sandbox = Sandbox::new();
     sandbox.vars.insert("COLORTERM".into(), start.colour.into());
-    sandbox.write(".config/slash-hint/config.toml", "[popup]\nrows = 3\n");
+    sandbox.write(".config/xorez-hint/config.toml", "[popup]\nrows = 3\n");
     let told = pretend(&sandbox.paths().socket(), replies);
     let cursor = start.cursor.to_string();
     let words = [
@@ -289,7 +289,7 @@ fn terminals_it_cannot_draw_in() {
     let sandbox = Sandbox::new();
     let _told = pretend(&sandbox.paths().socket(), vec![many(), none()]);
     let mut command = sandbox.command(&["popup", "--shell", "fish", "--", "cat "]);
-    slash_hint::utils::process::alone(&mut command);
+    xorez_hint::utils::process::alone(&mut command);
     assert_eq!(Done::from(command.output().unwrap()).code, Some(4));
 }
 
@@ -396,7 +396,7 @@ fn windowed(pixels: (u16, u16)) -> (Sandbox, Terminal) {
     let mut sandbox = Sandbox::new();
     sandbox.vars.insert("DISPLAY".into(), ":nowhere".into());
     sandbox.vars.insert("WINDOWID".into(), "7".into());
-    sandbox.write(".config/slash-hint/config.toml", "[popup]\nrenderer = \"gtk\"\n");
+    sandbox.write(".config/xorez-hint/config.toml", "[popup]\nrenderer = \"gtk\"\n");
     std::mem::forget(pretend(&sandbox.paths().socket(), vec![many(), none()]));
     let command = sandbox.command(&["popup", "--shell", "fish", "--cursor", "4", "--", "cat "]);
     let mut t = Terminal::open_sized(command, false, (24, 80), pixels);
@@ -411,7 +411,7 @@ fn with_window(replies: Vec<Reply>) -> (Sandbox, Terminal, Receiver<Value>) {
     let mut sandbox = sandbox;
     sandbox.vars.insert("DISPLAY".into(), ":nowhere".into());
     sandbox.vars.insert("WINDOWID".into(), "7".into());
-    sandbox.write(".config/slash-hint/config.toml", "[popup]\nrenderer = \"auto\"\n");
+    sandbox.write(".config/xorez-hint/config.toml", "[popup]\nrenderer = \"auto\"\n");
     std::mem::forget(pretend(&sandbox.paths().socket(), vec![many(), none()]));
     let command = sandbox.command(&["popup", "--shell", "fish", "--cursor", "4", "--", "cat "]);
     let mut t = Terminal::open_sized(command, false, (24, 80), (720, 432));

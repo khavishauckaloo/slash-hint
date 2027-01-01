@@ -10,7 +10,7 @@ use gtk::gdk::{self, Rectangle};
 use gtk::prelude::*;
 use gtk::{EventControllerMotion, GestureClick, ListBox, PolicyType, SelectionMode, glib};
 use serde_json::Value;
-use slash_hint::ui::controller::Row;
+use xorez_hint::ui::controller::Row;
 
 use crate::row;
 use crate::x11::X11;
@@ -43,8 +43,8 @@ impl Popup {
             .resizable(false)
             .focusable(false)
             .can_focus(false)
-            .title("Slash Hint")
-            .css_classes(["slash-hint"])
+            .title("Xorez Hint")
+            .css_classes(["xorez-hint"])
             .child(&scroll)
             .build();
         let x11 = Rc::new(X11::new()?);

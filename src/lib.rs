@@ -1,4 +1,4 @@
-//! Slash Hint: command suggestions for the terminal you already use.
+//! Xorez Hint: command suggestions for the terminal you already use.
 //!
 //! ARCHITECTURE.md explains how the parts fit together.
 
@@ -7,6 +7,7 @@ pub mod communication;
 pub mod core;
 pub mod doctor;
 pub mod integrations;
+pub mod migrate;
 pub mod sources;
 pub mod storage;
 pub mod ui;

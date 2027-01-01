@@ -1,7 +1,7 @@
 # Protocol, version 1
 
 One JSON object per line, in UTF-8, over the Unix socket
-`$XDG_RUNTIME_DIR/slash-hint/daemon.sock`. A request is at most 64 KB.
+`$XDG_RUNTIME_DIR/xorez-hint/daemon.sock`. A request is at most 64 KB.
 
 fish and bash write the same requests to files instead. See
 [shell-integration.md](shell-integration.md).

@@ -1,4 +1,4 @@
-//! slash-hint doctor: check everything and say what to do about each problem.
+//! xorez-hint doctor: check everything and say what to do about each problem.
 //!
 //! A problem stops something from working. A note is worth knowing, but may be fine.
 
@@ -105,7 +105,7 @@ impl Report<'_> {
         } else if self.env.system.join("usr/share/bash-completion").is_dir() {
             self.good("Completions of other commands come from bash-completion");
         } else {
-            let text = "Only the commands Slash Hint knows itself are completed";
+            let text = "Only the commands Xorez Hint knows itself are completed";
             self.note(text, "sudo apt install bash-completion");
         }
     }
@@ -116,7 +116,7 @@ impl Report<'_> {
         if folder.symlink_metadata().is_ok() && !is_private(&folder) {
             let folder = folder.display();
             let text = format!("{folder} can be opened by others, or belongs to somebody else");
-            self.problem(text, format!("rm -r {folder}, then: slash-hint restart"));
+            self.problem(text, format!("rm -r {folder}, then: xorez-hint restart"));
         }
         if self.env.get("XDG_RUNTIME_DIR").is_empty() {
             let fix = "Usual inside containers and after \"su\"; log in normally to set it";
@@ -129,36 +129,36 @@ impl Report<'_> {
     fn answers(&mut self) {
         let address = self.paths.socket();
         let Ok(info) = fs::metadata(&address) else {
-            return self.problem("The daemon is not running", "slash-hint start");
+            return self.problem("The daemon is not running", "xorez-hint start");
         };
         let answer = match ask(&address, json!({"type": "status"}), Duration::from_secs(2)) {
             Ok(answer) => answer,
             Err(Unavailable::Refused) => {
                 let text = "The daemon has stopped and left its socket behind";
-                return self.problem(text, "slash-hint start");
+                return self.problem(text, "xorez-hint start");
             }
             Err(Unavailable::Silent) => {
                 let text = "The daemon is running but does not answer";
-                return self.problem(text, "slash-hint restart");
+                return self.problem(text, "xorez-hint restart");
             }
             Err(Unavailable::Other(why)) => {
                 let text = format!("Cannot connect to the daemon: {why}");
-                return self.problem(text, "slash-hint restart");
+                return self.problem(text, "xorez-hint restart");
             }
         };
         let Some(version) = answer["version"].as_str() else {
             let text = "The daemon speaks another version of the protocol";
-            return self.problem(text, "slash-hint restart");
+            return self.problem(text, "xorez-hint restart");
         };
         let shells = answer["sessions"].as_u64().unwrap_or(0);
         let many = if shells == 1 { "" } else { "s" };
         self.good(format!("Running, version {version}, {shells} open shell{many}"));
         if version != VERSION {
             let text = format!("The daemon is still version {version}, but {VERSION} is installed");
-            self.problem(text, "slash-hint restart");
+            self.problem(text, "xorez-hint restart");
         }
         if info.mode() & 0o077 != 0 {
-            self.problem("Other users can reach the socket", "slash-hint restart");
+            self.problem("Other users can reach the socket", "xorez-hint restart");
         }
         if let Some(typical) = answer["typical_ms"].as_f64() {
             let text = format!("Answers typically take {typical} ms");
@@ -173,22 +173,22 @@ impl Report<'_> {
     fn unit(&mut self) {
         if !has_user_systemd(self.env) {
             let text = "No systemd for your user here, so the daemon does not start at login";
-            return self.note(text, "Shells still work; start it with: slash-hint start");
+            return self.note(text, "Shells still work; start it with: xorez-hint start");
         }
         let program = self.env.which("systemctl").unwrap_or_default();
         let is = |state: &str, wanted: &str| {
             let mut command = Command::new(&program);
-            command.args(["--user", state, "slash-hint.service"]);
+            command.args(["--user", state, "xorez-hint.service"]);
             output(&mut command, false).is_some_and(|(_, text)| text == wanted)
         };
         let (enabled, failed) = (is("is-enabled", "enabled"), is("is-failed", "failed"));
         if enabled {
             self.good("Starts when you log in");
         } else {
-            self.note("Does not start when you log in", "slash-hint start");
+            self.note("Does not start when you log in", "xorez-hint start");
         }
         if failed {
-            let fix = "journalctl --user -u slash-hint -n 20";
+            let fix = "journalctl --user -u xorez-hint -n 20";
             self.problem("systemd gave up restarting the daemon", fix);
         }
     }
@@ -201,18 +201,18 @@ impl Report<'_> {
             on |= self.shell(&shell);
         }
         if !on {
-            self.problem("Slash Hint is not on in any shell", "slash-hint setup");
+            self.problem("Xorez Hint is not on in any shell", "xorez-hint setup");
         }
     }
 
     /// Returns whether it works there.
     fn shell(&mut self, shell: &Integration) -> bool {
         let (name, state) = (shell.name(), shell.state());
-        let setup = format!("slash-hint setup --shell {name}");
+        let setup = format!("xorez-hint setup --shell {name}");
         let Some((major, minor)) = shell.version() else {
             if state != State::Off {
-                let text = format!("{name} is not installed but Slash Hint is on for it");
-                self.note(text, format!("slash-hint setup --remove --shell {name}"));
+                let text = format!("{name} is not installed but Xorez Hint is on for it");
+                self.note(text, format!("xorez-hint setup --remove --shell {name}"));
             }
             return false;
         };
@@ -220,25 +220,25 @@ impl Report<'_> {
         let (target, adapter) = (shell.target(), shell.adapter());
         let shown = target.display();
         match state {
-            State::Off => self.note(format!("{name}: Slash Hint is off"), setup),
+            State::Off => self.note(format!("{name}: Xorez Hint is off"), setup),
             State::Broken => {
-                let text = format!("{name}: the Slash Hint lines in {shown} are damaged");
+                let text = format!("{name}: the Xorez Hint lines in {shown} are damaged");
                 self.problem(text, format!("Delete them by hand, then: {setup}"));
             }
             State::Outdated => {
                 self.problem(
-                    format!("{name}: {shown} points to another copy of Slash Hint"),
+                    format!("{name}: {shown} points to another copy of Xorez Hint"),
                     setup,
                 );
             }
             State::On if !adapter.is_file() => {
                 let text = format!("{name}: {} is missing", adapter.display());
-                self.problem(text, "Install Slash Hint again");
+                self.problem(text, "Install Xorez Hint again");
             }
             State::On => match self.syntax(shell, &adapter) {
                 Some(error) => {
                     let text = format!("{name}: the adapter does not load: {error}");
-                    self.problem(text, "Install Slash Hint again");
+                    self.problem(text, "Install Xorez Hint again");
                 }
                 None => {
                     self.good(format!("{name}: on"));
@@ -273,7 +273,7 @@ impl Report<'_> {
             text.lines().any(|line| wanted(line.split('#').next().unwrap_or_default()))
         };
         if shell == Shell::Zsh && active(&text, |line| line.contains("zsh-autosuggestions")) {
-            let fix = "It is paused while Slash Hint runs, and comes back when Slash Hint stops";
+            let fix = "It is paused while Xorez Hint runs, and comes back when Xorez Hint stops";
             self.note(format!("{name}: zsh-autosuggestions is also loaded"), fix);
         }
         let after = text.split(END).last().unwrap_or_default();
@@ -283,8 +283,8 @@ impl Report<'_> {
                 || line.contains("fzf")
         };
         if shell == Shell::Bash && active(after, takes_tab) {
-            let fix = "Move the Slash Hint lines to the end of ~/.bashrc";
-            self.problem(format!("{name}: something loaded after Slash Hint changes Tab"), fix);
+            let fix = "Move the Xorez Hint lines to the end of ~/.bashrc";
+            self.problem(format!("{name}: something loaded after Xorez Hint changes Tab"), fix);
         }
     }
 
@@ -337,7 +337,7 @@ impl Report<'_> {
                     self.good(format!("{count} commands known, {} KB", info.len() / 1024));
                 }
                 None => {
-                    let fix = "slash-hint restart puts it aside and starts a new one";
+                    let fix = "xorez-hint restart puts it aside and starts a new one";
                     self.problem("The database is damaged", fix);
                 }
             }
@@ -349,7 +349,7 @@ impl Report<'_> {
             self.note("Nothing learned yet", "");
         }
         if self.paths.private_marker().exists() {
-            self.note("Private: nothing new is learned", "slash-hint privacy off");
+            self.note("Private: nothing new is learned", "xorez-hint privacy off");
         }
     }
 
@@ -376,7 +376,7 @@ impl Report<'_> {
 
     fn print(&self) {
         let colour = stdout().is_terminal() && self.env.get("NO_COLOR").is_empty();
-        say!("Slash Hint {VERSION} on {}", distribution(self.env));
+        say!("Xorez Hint {VERSION} on {}", distribution(self.env));
         for (title, rows) in &self.sections {
             say!("\n{title}");
             for row in rows {

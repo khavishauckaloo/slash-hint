@@ -1,4 +1,4 @@
-//! Settings from ~/.config/slash-hint/config.toml. Everything has a default.
+//! Settings from ~/.config/xorez-hint/config.toml. Everything has a default.
 
 use std::io::ErrorKind;
 use std::path::Path;
@@ -143,13 +143,13 @@ pub fn check(data: &Table) -> (Settings, Vec<String>) {
     for (section, values) in data {
         let known = SECTIONS.iter().any(|(name, _)| name == section);
         let Some(values) = values.as_table().filter(|_| known) else {
-            problems.push(format!("[{section}] is not a section Slash Hint knows"));
+            problems.push(format!("[{section}] is not a section Xorez Hint knows"));
             continue;
         };
         for (key, value) in values {
             let done = match slot(&mut settings, section, key) {
                 Some(slot) => fill(slot, value, &mut problems),
-                None => Err("is not a setting Slash Hint knows".into()),
+                None => Err("is not a setting Xorez Hint knows".into()),
             };
             if let Err(why) = done {
                 problems.push(format!("{section}.{key} {why}"));

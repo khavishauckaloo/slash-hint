@@ -1,4 +1,4 @@
-//! The slash-hint command.
+//! The xorez-hint command.
 
 use std::fmt::Arguments;
 use std::io::{IsTerminal, Write, stdin, stdout};
@@ -25,13 +25,13 @@ use crate::utils::signals::Signals;
 use crate::utils::{config, log};
 use crate::{VERSION, doctor, ui};
 
-const UNIT: &str = "slash-hint.service";
+const UNIT: &str = "xorez-hint.service";
 const YES: (&str, &str) = ("--yes", "do not ask");
 const JSON: (&str, &str) = ("--json", "for scripts");
 const BLESH: (&str, &str) = ("--blesh", "bash: also show grey text, with the included ble.sh");
 const SHELL: (&str, &str) = ("--shell <fish|zsh|bash>", "only this shell; can be repeated");
 
-/// Print a line. "slash-hint doctor | head" closes the output early, which is no reason
+/// Print a line. "xorez-hint doctor | head" closes the output early, which is no reason
 /// to complain.
 pub fn say(text: Arguments) {
     if writeln!(stdout(), "{text}").is_err() {
@@ -58,7 +58,7 @@ struct Order {
 const ORDERS: [Order; 15] = [
     Order {
         name: "setup",
-        about: "Choose which shells use Slash Hint",
+        about: "Choose which shells use Xorez Hint",
         argument: "",
         options: &[SHELL, BLESH, ("--remove", "turn it off instead"), YES],
         run: setup,
@@ -140,7 +140,7 @@ const ORDERS: [Order; 15] = [
     },
     Order {
         name: "uninstall",
-        about: "Remove Slash Hint",
+        about: "Remove Xorez Hint",
         argument: "",
         options: &[YES, ("--purge", "also delete what was learned and the settings")],
         run: uninstall,
@@ -198,18 +198,18 @@ impl Given<'_> {
 
 fn usage() -> String {
     let mut text = String::from(
-        "usage: slash-hint <command> [options]\n\n\
+        "usage: xorez-hint <command> [options]\n\n\
          Command suggestions for the terminal you already use.\n\n",
     );
     for order in &ORDERS {
         text += &format!("    {:11}{}\n", order.name, order.about);
     }
-    text + "\nTo see the options of a command: slash-hint <command> --help"
+    text + "\nTo see the options of a command: xorez-hint <command> --help\n\nPart of Xorez. Built by Khavish Auckaloo."
 }
 
 fn help(order: &Order) {
     let argument = if order.argument.is_empty() { "" } else { " " };
-    say!("usage: slash-hint {}{argument}{} [options]\n", order.name, order.argument);
+    say!("usage: xorez-hint {}{argument}{} [options]\n", order.name, order.argument);
     say!("{}\n", order.about);
     for (name, about) in order.options.iter().chain(&[("--help", "show this")]) {
         say!("    {name:26}{about}");
@@ -223,29 +223,30 @@ pub fn main(env: &Env, arguments: &[String]) -> i32 {
     };
     let name = match name.as_str() {
         "--version" | "-V" => {
-            say!("slash-hint {VERSION}");
+            say!("xorez-hint {VERSION}");
             return 0;
         }
         "--help" | "-h" => "help",
         name => name,
     };
     let Some(order) = ORDERS.iter().find(|order| order.name == name) else {
-        eprintln!("slash-hint: there is no command \"{name}\". See: slash-hint --help");
+        eprintln!("xorez-hint: there is no command \"{name}\". See: xorez-hint --help");
         return 2;
     };
     if rest.iter().any(|word| word == "--help" || word == "-h") {
         help(order);
         return 0;
     }
+    crate::migrate::run(env);
     let done = read(env, order, rest).map(|given| (order.run)(&given));
     match done {
         Ok(Ok(code)) => code,
         Ok(Err(_)) => {
-            eprintln!("The daemon is not running. Start it with: slash-hint start");
+            eprintln!("The daemon is not running. Start it with: xorez-hint start");
             1
         }
         Err(why) => {
-            eprintln!("slash-hint {name}: {why}. See: slash-hint {name} --help");
+            eprintln!("xorez-hint {name}: {why}. See: xorez-hint {name} --help");
             2
         }
     }
@@ -303,7 +304,7 @@ fn setup(given: &Given) -> Outcome {
         wanted.push(Shell::Bash);
     }
     if wanted.is_empty() && !interactive && !yes {
-        eprintln!("Say which shell, for example: slash-hint setup --shell fish");
+        eprintln!("Say which shell, for example: xorez-hint setup --shell fish");
         return Ok(2);
     }
     let mut good = true;
@@ -325,7 +326,7 @@ fn setup(given: &Given) -> Outcome {
         if given.running().is_none() {
             start(given)?;
         }
-        say!("Open a new terminal to use it. If something is off, run: slash-hint doctor");
+        say!("Open a new terminal to use it. If something is off, run: xorez-hint doctor");
     }
     Ok(i32::from(!good))
 }
@@ -342,7 +343,7 @@ fn add(given: &Given, mut shell: Integration, interactive: bool) -> bool {
             shell.blesh = true;
         }
         State::Broken => {
-            say!("{name}: the Slash Hint lines in {target} are damaged.");
+            say!("{name}: the Xorez Hint lines in {target} are damaged.");
             say!("  Delete everything from \"{}\"", integrations::BEGIN);
             say!("  to \"{}\", then run setup again.", integrations::END);
             return false;
@@ -361,7 +362,7 @@ fn add(given: &Given, mut shell: Integration, interactive: bool) -> bool {
         shell.blesh |= shell.could_use_blesh() && wants_blesh(given, interactive);
         say!("  These lines go into {target}:");
         shell.block().lines().for_each(|line| say!("    {line}"));
-        if !confirm(&format!("Turn on Slash Hint in {name}?"), shell.shell == Shell::Fish) {
+        if !confirm(&format!("Turn on Xorez Hint in {name}?"), shell.shell == Shell::Fish) {
             say!("  Skipped.");
             return true;
         }
@@ -384,7 +385,7 @@ fn wants_blesh(given: &Given, interactive: bool) -> bool {
         return given.has("--blesh");
     }
     say!("  Bash cannot show grey text by itself. ble.sh can: it takes over the line you type");
-    say!("  on, and comes with Slash Hint. New terminals take about half a second longer to open.");
+    say!("  on, and comes with Xorez Hint. New terminals take about half a second longer to open.");
     confirm("Use ble.sh for grey text in bash?", true)
 }
 
@@ -429,7 +430,7 @@ fn start(given: &Given) -> Outcome {
             let _ = alone(&mut command).spawn();
         }
         if !given.wait(|| given.running().is_some()) {
-            eprintln!("The daemon did not start. Run \"slash-hint daemon\" to see why.");
+            eprintln!("The daemon did not start. Run \"xorez-hint daemon\" to see why.");
             return Ok(1);
         }
     }
@@ -512,7 +513,7 @@ fn status(given: &Given) -> Outcome {
     }
     let minutes = answer["uptime"].as_u64().unwrap_or(0) / 60;
     let version = answer["version"].as_str().unwrap_or("?");
-    say!("Slash Hint {version}, running for {} h {} min", minutes / 60, minutes % 60);
+    say!("Xorez Hint {version}, running for {} h {} min", minutes / 60, minutes % 60);
     say!("  Open shells     {}", answer["sessions"]);
     say!("  Known commands  {}", answer["commands"]);
     say!("  Learning        {}", if answer["learning"] == true { "yes" } else { "no" });
@@ -532,7 +533,7 @@ fn privacy(given: &Given) -> Outcome {
         "off" if marker.exists() => fs::remove_file(&marker),
         "off" | "status" => Ok(()),
         other => {
-            eprintln!("slash-hint privacy: \"{other}\" is not one of: on, off, status");
+            eprintln!("xorez-hint privacy: \"{other}\" is not one of: on, off, status");
             return Ok(2);
         }
     };
@@ -542,11 +543,11 @@ fn privacy(given: &Given) -> Outcome {
     }
     if marker.exists() {
         say!("Private: nothing you run is recorded.");
-        say!("What was learned before is still used. To delete it: slash-hint clear");
+        say!("What was learned before is still used. To delete it: xorez-hint clear");
     } else if !config::load(&given.paths.config_file).0.learn {
         say!("Private: learning is turned off in config.toml.");
     } else {
-        say!("Slash Hint learns from the commands you run. Everything stays on this computer.");
+        say!("Xorez Hint learns from the commands you run. Everything stays on this computer.");
     }
     Ok(0)
 }
@@ -557,7 +558,7 @@ fn import(given: &Given) -> Outcome {
 }
 
 fn clear(given: &Given) -> Outcome {
-    let question = "Forget every command and choice Slash Hint has learned? This cannot be undone.";
+    let question = "Forget every command and choice Xorez Hint has learned? This cannot be undone.";
     if !given.has("--yes") && !confirm(question, false) {
         say!("Nothing was changed.");
         return Ok(1);
@@ -566,7 +567,7 @@ fn clear(given: &Given) -> Outcome {
         given.ask(json!({"type": "clear"}))?;
     } else {
         for tail in ["", "-wal", "-shm"] {
-            delete(&given.paths.state.join(format!("slash-hint.db{tail}")));
+            delete(&given.paths.state.join(format!("xorez-hint.db{tail}")));
         }
     }
     say!("Forgotten. Your shells' own history files were not touched.");
@@ -627,7 +628,7 @@ fn delete(path: &Path) {
 /// left to apt.
 fn uninstall(given: &Given) -> Outcome {
     let yes = given.has("--yes");
-    if !yes && !confirm("Remove Slash Hint from your shells and stop it?", false) {
+    if !yes && !confirm("Remove Xorez Hint from your shells and stop it?", false) {
         say!("Nothing was changed.");
         return Ok(1);
     }
@@ -645,16 +646,16 @@ fn uninstall(given: &Given) -> Outcome {
     stop(given)?;
     if env.exe.starts_with(&paths.data) {
         let unit = env.folder("XDG_CONFIG_HOME", ".config").join("systemd/user").join(UNIT);
-        let link: PathBuf = env.home().join(".local/bin/slash-hint");
+        let link: PathBuf = env.home().join(".local/bin/xorez-hint");
         for path in [&unit, &link, &paths.data] {
             delete(path);
         }
         if systemd {
             systemctl(env, &["daemon-reload"]);
         }
-        say!("Slash Hint is removed.");
+        say!("Xorez Hint is removed.");
     } else {
-        say!("To remove the package as well: sudo apt remove slash-hint");
+        say!("To remove the package as well: sudo apt remove xorez-hint");
     }
     delete(&paths.runtime);
     if given.has("--purge") {

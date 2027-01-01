@@ -26,7 +26,7 @@ Set `native = false` under `[completion]` to turn this off.
 
 ## What is stored
 
-In `~/.local/state/slash-hint/slash-hint.db`, readable only by you:
+In `~/.local/state/xorez-hint/xorez-hint.db`, readable only by you:
 
 | | |
 |---|---|
@@ -51,13 +51,13 @@ A command is left out completely when it
 - matches a pattern in `exclude`;
 - ended with "command not found", or with `Ctrl+C`;
 - has several lines or control characters, or is longer than 1,000 characters;
-- ran while `slash-hint privacy on` or fish's private mode was on.
+- ran while `xorez-hint privacy on` or fish's private mode was on.
 
 The same filter is used when history is imported. It drops some harmless commands too.
 **It cannot recognise every secret**: `mytool hunter2` looks like any other
 command.
 
-`slash-hint clear` deletes everything learned and overwrites it in the file. Your shell's own
+`xorez-hint clear` deletes everything learned and overwrites it in the file. Your shell's own
 history is a different file and is not touched.
 
 ## Who can talk to it
@@ -84,7 +84,7 @@ names that are not hashed. Key files are not opened.
 
 ## Logs
 
-Logs go to the journal: `journalctl --user -u slash-hint`. They have counts and
+Logs go to the journal: `journalctl --user -u xorez-hint`. They have counts and
 error types, never what you type, also with `--verbose`.
 
 ## Reporting a problem

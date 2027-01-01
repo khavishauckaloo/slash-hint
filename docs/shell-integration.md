@@ -5,18 +5,18 @@ what each one does and why.
 
 ## fish
 
-`shell/adapter.fish`, loaded from `~/.config/fish/conf.d/slash-hint.fish`.
+`shell/adapter.fish`, loaded from `~/.config/fish/conf.d/xorez-hint.fish`.
 `config.fish` is not changed.
 
 **Seeing the line.** fish has no event for "the line changed". Since version 4.0 a
 key can run an editing function and a command one after the other, so every key of
-fish that edits the line also runs `__slash_hint_changed`. The list comes from
+fish that edits the line also runs `__xorez_hint_changed`. The list comes from
 `bind --preset`, so it fits your fish version and vi mode. Keys you set yourself
 are left alone.
 
 **Reaching the daemon.** fish cannot open a socket, and starting a program on every
 key would be slow. It can write a file. Requests go to a private folder in memory
-(`$XDG_RUNTIME_DIR/slash-hint/sessions`), which the daemon watches with inotify.
+(`$XDG_RUNTIME_DIR/xorez-hint/sessions`), which the daemon watches with inotify.
 A named pipe would be more usual, but opening one blocks when nobody reads it, so
 a dead daemon would freeze the shell. Writing a file never blocks.
 
@@ -62,14 +62,14 @@ bash has the popup and learning.
 - Commands are read from `history 1` before each prompt and written to the same folder
   fish uses.
 
-With ble.sh, Slash Hint is the first of its suggestion sources. ble.sh asks for a
+With ble.sh, Xorez Hint is the first of its suggestion sources. ble.sh asks for a
 suggestion and waits, so it is given 60 ms. There are two ways to have it:
 
-- **The included one.** `slash-hint setup` asks, and then `.bashrc` says
+- **The included one.** `xorez-hint setup` asks, and then `.bashrc` says
   `source adapter.bash blesh`. The adapter loads ble.sh itself, and turns off the colours
   and marks it would add, unless you have a `~/.blerc`. `Enter` runs several pasted
   lines at once, as in plain bash, where ble.sh would want `Ctrl+J`.
-- **Your own**, loaded before the Slash Hint lines. The included one is then not
+- **Your own**, loaded before the Xorez Hint lines. The included one is then not
   used, whatever `.bashrc` says.
 
 The included one is in `vendor/blesh.tar.gz`. `tools/update-blesh.sh` builds it from a
@@ -82,11 +82,11 @@ fixed commit of its source.
 | Stopped or crashed | No suggestions. `Tab` is the shell's own again. systemd starts it again after a crash |
 | Running but stuck | Typing is not affected. `Tab` waits half a second, then does the shell's own completion |
 | Started again | Shells that are open pick it up at the next prompt |
-| Slash Hint deleted | The lines in your shell file do nothing |
+| Xorez Hint deleted | The lines in your shell file do nothing |
 
 ## Adding a shell
 
 Add an adapter to `shell/` and the shell to `Shell` in `src/core/tokenizer.rs`. The
 compiler then shows every place that has to know about it.
 An adapter has to do five things: send the line, show the answer, accept it, run
-`slash-hint popup` on Tab, and report commands that ran.
+`xorez-hint popup` on Tab, and report commands that ran.

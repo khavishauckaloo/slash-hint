@@ -3,15 +3,15 @@ use std::os::unix::fs::PermissionsExt;
 
 use regex::Regex;
 use rusqlite::Connection;
-use slash_hint::core::candidate::Candidate;
-use slash_hint::core::context::{Place, analyse};
-use slash_hint::core::filters::{Filter, has_secret, normalise};
-use slash_hint::core::tokenizer::Shell;
-use slash_hint::sources::history::{
+use xorez_hint::core::candidate::Candidate;
+use xorez_hint::core::context::{Place, analyse};
+use xorez_hint::core::filters::{Filter, has_secret, normalise};
+use xorez_hint::core::tokenizer::Shell;
+use xorez_hint::sources::history::{
     HistoryIndex, Rows, Run, file, lines, parse_bash, parse_fish, parse_zsh, read, unmetafy,
 };
-use slash_hint::storage::database::{Database, Item, Trouble, Verdict};
-use slash_hint::storage::migrations::{STEPS, version};
+use xorez_hint::storage::database::{Database, Item, Trouble, Verdict};
+use xorez_hint::storage::migrations::{STEPS, version};
 
 use crate::support::Sandbox;
 

@@ -6,4 +6,4 @@ set -euo pipefail
 
 src="$(cd "$(dirname "$0")/.." && pwd)"
 bash "$src/scripts/build.sh" "$src/target/dev"
-exec "$src/target/dev/bin/slash-hint" "$@"
+exec "$src/target/dev/bin/xorez-hint" "$@"

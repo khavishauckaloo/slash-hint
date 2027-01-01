@@ -1,5 +1,5 @@
 //! Show the popup as a window next to the cursor. The window is a program of its own,
-//! slash-hint-window; this is the side that talks to it.
+//! xorez-hint-window; this is the side that talks to it.
 //!
 //! Only possible on X11, in a terminal that tells programs its window number. Wayland
 //! deliberately does not tell a program where other windows are, so there the popup is
@@ -97,7 +97,7 @@ impl AsFd for WindowView {
 
 /// The program that shows the window.
 pub fn program(env: &Env) -> PathBuf {
-    env.root().join("lib/slash-hint/slash-hint-window")
+    env.root().join("lib/xorez-hint/xorez-hint-window")
 }
 
 /// Start the window program in the background, on its own.

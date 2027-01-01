@@ -1,4 +1,4 @@
-# Working on Slash Hint
+# Working on Xorez Hint
 
 [ARCHITECTURE.md](ARCHITECTURE.md) describes the code.
 
@@ -11,8 +11,8 @@ cargo fmt --all --check && cargo clippy --workspace --all-targets && bash tools/
 ## Setting up
 
 ```bash
-git clone https://github.com/khavishauckaloo/slash-hint.git
-cd slash-hint
+git clone https://github.com/khavishauckaloo/xorez-hint.git
+cd xorez-hint
 bash scripts/dev.sh doctor
 ```
 
@@ -91,7 +91,7 @@ Changes to documentation, CI or tests do not need a new version.
 3. Commit, then push a tag:
 
 ```bash
-git tag -a v1.0.1 -m "Slash Hint 1.0.1"
+git tag -a v1.0.1 -m "Xorez Hint 1.0.1"
 git push origin v1.0.1
 ```
 

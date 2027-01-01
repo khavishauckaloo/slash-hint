@@ -35,9 +35,9 @@ jobs:
         run: |
           cd dist
           for architecture in amd64 arm64; do
-              mv slash-hint_*_"$architecture".deb "slash-hint_$architecture.deb"
+              mv xorez-hint_*_"$architecture".deb "xorez-hint_$architecture.deb"
           done
-          sha256sum slash-hint_amd64.deb slash-hint_arm64.deb > SHA256SUMS
+          sha256sum xorez-hint_amd64.deb xorez-hint_arm64.deb > SHA256SUMS
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
@@ -46,5 +46,5 @@ jobs:
             $1 == "##" && $2 == v {on=1; next}
             on && /^## / {exit}
             on' CHANGELOG.md > notes.md
-          gh release create "$GITHUB_REF_NAME" dist/slash-hint_amd64.deb dist/slash-hint_arm64.deb dist/SHA256SUMS \
-            --title "Slash Hint ${GITHUB_REF_NAME#v}" --notes-file notes.md
+          gh release create "$GITHUB_REF_NAME" dist/xorez-hint_amd64.deb dist/xorez-hint_arm64.deb dist/SHA256SUMS \
+            --title "Xorez Hint ${GITHUB_REF_NAME#v}" --notes-file notes.md

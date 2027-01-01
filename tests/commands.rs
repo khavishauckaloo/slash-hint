@@ -1,4 +1,4 @@
-//! The slash-hint command and its checks, with the parts of the system that a test machine
+//! The xorez-hint command and its checks, with the parts of the system that a test machine
 //! does not have replaced.
 
 use std::fs;
@@ -8,10 +8,10 @@ use std::path::Path;
 use nix::sys::signal::{Signal, kill};
 use nix::unistd::Pid;
 use serde_json::{Value, json};
-use slash_hint::VERSION;
-use slash_hint::doctor::{examine, verdict};
-use slash_hint::integrations::{self, BEGIN, END, Integration, State};
-use slash_hint::utils::env::Env;
+use xorez_hint::VERSION;
+use xorez_hint::doctor::{examine, verdict};
+use xorez_hint::integrations::{self, BEGIN, END, Integration, State};
+use xorez_hint::utils::env::Env;
 
 use crate::support::{ENTER, Reply, Sandbox, Terminal, install, make_program, pretend, wait_until};
 
@@ -53,11 +53,11 @@ fn answer(sandbox: &Sandbox, words: &[&str], answers: &[(&str, &str)]) -> (Optio
 fn help_and_mistakes() {
     let sandbox = Sandbox::new();
     for words in [&[][..], &["--help"], &["-h"], &["help"]] {
-        sandbox.run(words).says(0, &["usage: slash-hint", "    setup      Choose which"]);
+        sandbox.run(words).says(0, &["usage: xorez-hint", "    setup      Choose which"]);
     }
-    sandbox.run(&["--version"]).says(0, &[&format!("slash-hint {VERSION}\n")]);
+    sandbox.run(&["--version"]).says(0, &[&format!("xorez-hint {VERSION}\n")]);
     sandbox.run(&["setup", "--help"]).says(0, &["--shell <fish|zsh|bash>", "--remove", "--help"]);
-    sandbox.run(&["explain", "-h"]).says(0, &["usage: slash-hint explain <line> [options]"]);
+    sandbox.run(&["explain", "-h"]).says(0, &["usage: xorez-hint explain <line> [options]"]);
     sandbox.run(&["fly"]).says(2, &["there is no command \"fly\""]);
     sandbox.run(&["status", "--fast"]).says(2, &["\"--fast\" does not belong here"]);
     sandbox.run(&["setup", "--shell", "tcsh"]).says(2, &["--shell takes fish, zsh or bash"]);
@@ -65,7 +65,7 @@ fn help_and_mistakes() {
     sandbox.run(&["explain"]).says(2, &["needs <line>"]);
     sandbox.run(&["privacy", "maybe"]).says(2, &["is not one of"]);
     for command in ["status", "reload", "refresh", "import"] {
-        sandbox.run(&[command]).says(1, &["slash-hint start"]);
+        sandbox.run(&[command]).says(1, &["xorez-hint start"]);
     }
 }
 
@@ -124,7 +124,7 @@ fn setup_says_what_is_in_the_way() {
     let file = sandbox.write("file", "");
     sandbox.vars.insert("XDG_CONFIG_HOME".into(), file.to_str().unwrap().into());
     sandbox.fake("fish", "echo fish 4.2");
-    let shown = format!("could not write {}", "~/file/fish/conf.d/slash-hint.fish");
+    let shown = format!("could not write {}", "~/file/fish/conf.d/xorez-hint.fish");
     sandbox.run(&["setup", "--shell", "fish"]).says(1, &[&shown]);
 }
 
@@ -236,7 +236,7 @@ fn a_link_stays_a_link_and_a_quote_is_no_problem() {
     let mut sandbox = Sandbox::new();
     let moved = sandbox.base().join("it's here");
     install(&moved);
-    sandbox.program = moved.join("bin/slash-hint");
+    sandbox.program = moved.join("bin/xorez-hint");
     let real = sandbox.write("dotfiles/bashrc", "mine\n");
     symlink(&real, sandbox.path(".bashrc")).unwrap();
     sandbox.run(&["setup", "--shell", "bash"]).says(0, &["bash: on"]);
@@ -290,7 +290,7 @@ fn start_uses_systemd() {
     let sandbox = Sandbox::new();
     systemd(&sandbox, "");
     sandbox.run(&["start"]).says(0, &["The daemon is running."]);
-    let asked = sandbox.read("asked").replace("--user ", "").replace(" slash-hint.service", "");
+    let asked = sandbox.read("asked").replace("--user ", "").replace(" xorez-hint.service", "");
     assert_eq!(asked, "cat\nenable\nreset-failed\nrestart\n");
     // It is stopped even if systemd says so without doing it.
     sandbox.run(&["stop"]).says(0, &["Stopped."]);
@@ -318,7 +318,7 @@ fn a_new_version_that_does_not_start() {
     let mut sandbox = Sandbox::new();
     let moved = sandbox.base().join("moved");
     install(&moved);
-    sandbox.program = moved.join("bin/slash-hint");
+    sandbox.program = moved.join("bin/xorez-hint");
     sandbox.start();
     fs::remove_file(&sandbox.program).unwrap();
     sandbox.signal(Signal::SIGUSR1);
@@ -339,7 +339,7 @@ fn status_reload_refresh_and_import() {
     sandbox.run(&["status"]).says(0, &["typically in"]);
     let data: Value = serde_json::from_str(&sandbox.run(&["status", "--json"]).out).unwrap();
     assert_eq!((&data["version"], &data["sessions"]), (&json!(VERSION), &json!(0)));
-    sandbox.write(".config/slash-hint/config.toml", "[ranking]\ntypo = 1\n");
+    sandbox.write(".config/xorez-hint/config.toml", "[ranking]\ntypo = 1\n");
     sandbox.run(&["reload"]).says(0, &["Settings read.", "ranking.typo is not a setting"]);
     sandbox.run(&["refresh"]).says(0, &["Done."]);
     sandbox.run(&["import"]).says(0, &["Added 0 commands."]);
@@ -356,9 +356,9 @@ fn privacy() {
     ] {
         sandbox.run(&["privacy", mode]).says(0, &[expected]);
     }
-    sandbox.write(".config/slash-hint/config.toml", "[privacy]\nlearn = false\n");
+    sandbox.write(".config/xorez-hint/config.toml", "[privacy]\nlearn = false\n");
     sandbox.run(&["privacy", "status"]).says(0, &["turned off in config.toml"]);
-    fs::create_dir_all(sandbox.path(".local/state/slash-hint/private")).unwrap();
+    fs::create_dir_all(sandbox.path(".local/state/xorez-hint/private")).unwrap();
     sandbox.run(&["privacy", "on"]).says(1, &["Nothing was changed"]);
 }
 
@@ -394,35 +394,35 @@ fn explain() {
 #[test]
 fn uninstall_from_the_home_folder() {
     let mut sandbox = Sandbox::new();
-    let app = sandbox.path(".local/share/slash-hint/app");
+    let app = sandbox.path(".local/share/xorez-hint/app");
     install(&app);
-    sandbox.program = app.join("bin/slash-hint");
+    sandbox.program = app.join("bin/xorez-hint");
     systemd(&sandbox, "");
-    sandbox.write(".config/systemd/user/slash-hint.service", "x");
+    sandbox.write(".config/systemd/user/xorez-hint.service", "x");
     fs::create_dir_all(sandbox.path(".local/bin")).unwrap();
-    symlink(&sandbox.program, sandbox.path(".local/bin/slash-hint")).unwrap();
+    symlink(&sandbox.program, sandbox.path(".local/bin/xorez-hint")).unwrap();
     sandbox.write(".bashrc", "mine\n");
     sandbox.run(&["setup", "--shell", "bash"]).says(0, &["bash: on"]);
     let (code, _) = answer(&sandbox, &["uninstall"], &[("[y/N]", "n\r")]);
     assert_eq!(code, Some(1));
     let done = sandbox.run(&["uninstall", "--yes"]);
-    done.says(0, &["Slash Hint is removed.", "is kept in ~/.local/state/slash-hint"]);
+    done.says(0, &["Xorez Hint is removed.", "is kept in ~/.local/state/xorez-hint"]);
     assert_eq!(sandbox.read(".bashrc"), "mine\n");
     for path in [
-        ".local/share/slash-hint",
-        ".config/systemd/user/slash-hint.service",
-        ".local/bin/slash-hint",
+        ".local/share/xorez-hint",
+        ".config/systemd/user/xorez-hint.service",
+        ".local/bin/xorez-hint",
     ] {
         assert!(fs::symlink_metadata(sandbox.path(path)).is_err(), "{path}");
     }
     assert!(sandbox.read("asked").contains("daemon-reload"));
     // Without systemd, and before it was ever used.
     let mut sandbox = Sandbox::new();
-    let app = sandbox.path(".local/share/slash-hint/app");
+    let app = sandbox.path(".local/share/xorez-hint/app");
     install(&app);
-    sandbox.program = app.join("bin/slash-hint");
+    sandbox.program = app.join("bin/xorez-hint");
     let done = sandbox.run(&["uninstall", "--yes"]);
-    done.says(0, &["Slash Hint is removed."]);
+    done.says(0, &["Xorez Hint is removed."]);
     assert!(!done.out.contains("is kept"));
 }
 
@@ -430,12 +430,12 @@ fn uninstall_from_the_home_folder() {
 fn uninstall_a_package_with_everything() {
     let sandbox = Sandbox::new();
     sandbox.run(&["privacy", "on"]);
-    sandbox.write(".config/slash-hint/config.toml", "");
+    sandbox.write(".config/xorez-hint/config.toml", "");
     sandbox.write(".zshrc", BEGIN); // damaged, so it is left to you
     let done = sandbox.run(&["uninstall", "--yes", "--purge"]);
-    done.says(1, &["sudo apt remove slash-hint", "are deleted", "by hand"]);
-    assert!(!sandbox.path(".local/state/slash-hint").exists());
-    assert!(!sandbox.path(".config/slash-hint").exists());
+    done.says(1, &["sudo apt remove xorez-hint", "are deleted", "by hand"]);
+    assert!(!sandbox.path(".local/state/xorez-hint").exists());
+    assert!(!sandbox.path(".config/xorez-hint").exists());
 }
 
 // --- doctor -----------------------------------------------------------------------------------
@@ -493,9 +493,9 @@ fn nothing_is_installed() {
     sandbox.vars.remove("XDG_RUNTIME_DIR");
     let moved = sandbox.base().join("moved");
     install(&moved);
-    let window = moved.join("lib/slash-hint/slash-hint-window");
+    let window = moved.join("lib/xorez-hint/xorez-hint-window");
     let _ = fs::remove_file(&window);
-    sandbox.program = moved.join("bin/slash-hint");
+    sandbox.program = moved.join("bin/xorez-hint");
     let text = report(
         &sandbox,
         &[
@@ -505,19 +505,19 @@ fn nothing_is_installed() {
             "· Nothing learned yet",
             "problems to fix.",
             "· No systemd for your user here",
-            "✗ Slash Hint is not on in any shell",
+            "✗ Xorez Hint is not on in any shell",
         ],
     );
     assert!(!text.contains("come from fish"));
     let mut env = sandbox.env();
     env.system = sandbox.base().into();
     let completions = || examine(&env).sections[0].1.last().unwrap().text.clone();
-    assert!(completions().starts_with("Only the commands Slash Hint knows"));
+    assert!(completions().starts_with("Only the commands Xorez Hint knows"));
     fs::create_dir_all(sandbox.base().join("usr/share/bash-completion")).unwrap();
     assert!(completions().ends_with("come from bash-completion"));
     let data: Value = serde_json::from_str(&sandbox.run(&["doctor", "--json"]).out).unwrap();
     assert_eq!(data["sections"]["Shells"][0]["level"], "problem");
-    sandbox.write(".config/slash-hint/config.toml", "[popup]\nrenderer = \"gtk\"\n");
+    sandbox.write(".config/xorez-hint/config.toml", "[popup]\nrenderer = \"gtk\"\n");
     report(&sandbox, &["✗ Built without the window"]);
     make_program(&window, "#!/bin/sh\nexit 127\n"); // its libraries are not there
     report(&sandbox, &["✗ GTK 4 or libadwaita is missing"]);
@@ -534,7 +534,7 @@ fn what_can_be_wrong_with_the_daemon() {
     fs::set_permissions(sandbox.runtime(""), fs::Permissions::from_mode(0o755)).unwrap();
     report(
         &sandbox,
-        &["✗ The daemon is not running", "slash-hint start", "can be opened by others"],
+        &["✗ The daemon is not running", "xorez-hint start", "can be opened by others"],
     );
     let address = sandbox.paths().socket();
     let status = json!({"type": "status", "version": "0.0.1", "sessions": 1, "typical_ms": 90});
@@ -576,7 +576,7 @@ fn what_can_be_wrong_with_a_shell() {
     let mut sandbox = with_shells(&[("fish", "4.2"), ("zsh", "5.9"), ("bash", "5.2")]);
     let moved = sandbox.base().join("moved");
     install(&moved);
-    sandbox.program = moved.join("bin/slash-hint");
+    sandbox.program = moved.join("bin/xorez-hint");
     let env = sandbox.env();
     integrations::all(&env).iter().for_each(|shell| drop(shell.install().unwrap()));
     fs::remove_file(sandbox.base().join("bin/fish")).unwrap();
@@ -589,18 +589,18 @@ fn what_can_be_wrong_with_a_shell() {
     let text = report(
         &sandbox,
         &[
-            "· fish is not installed but Slash Hint is on for it",
+            "· fish is not installed but Xorez Hint is on for it",
             "✓ zsh 5.9: on",
             "· zsh 5.9: zsh-autosuggestions is also loaded",
             "· bash 5.2: no inline suggestions",
-            "Bash needs ble.sh, which is included: slash-hint setup --blesh",
+            "Bash needs ble.sh, which is included: xorez-hint setup --blesh",
         ],
     );
     assert!(!text.contains("changes Tab")); // a comment and a clock
     for line in ["bind '\"\\t\": x'\n", "source ble.sh\n", "source ~/.fzf.bash\n"] {
         let before = sandbox.read(".bashrc");
         add(".bashrc", line);
-        report(&sandbox, &["✗ bash 5.2: something loaded after Slash Hint changes Tab"]);
+        report(&sandbox, &["✗ bash 5.2: something loaded after Xorez Hint changes Tab"]);
         sandbox.write(".bashrc", &before);
     }
 
@@ -611,15 +611,15 @@ fn what_can_be_wrong_with_a_shell() {
     report(&sandbox, &["the adapter does not load: ?"]);
     sandbox.fake("bash", &format!("{version}\nexec sleep 30"));
     report(&sandbox, &["the adapter does not load: no answer"]);
-    fs::remove_file(moved.join("share/slash-hint/adapter.bash")).unwrap();
-    report(&sandbox, &["share/slash-hint/adapter.bash is missing"]);
+    fs::remove_file(moved.join("share/xorez-hint/adapter.bash")).unwrap();
+    report(&sandbox, &["share/xorez-hint/adapter.bash is missing"]);
     let settings = sandbox.read(".bashrc");
     sandbox.write(".bashrc", &settings.replace("/adapter.", "/other."));
-    report(&sandbox, &["points to another copy of Slash Hint"]);
+    report(&sandbox, &["points to another copy of Xorez Hint"]);
     sandbox.write(".bashrc", &settings.replace(END, ""));
     report(&sandbox, &[".bashrc are damaged"]);
     fs::remove_file(sandbox.path(".bashrc")).unwrap();
-    report(&sandbox, &["· bash 5.2: Slash Hint is off"]);
+    report(&sandbox, &["· bash 5.2: Xorez Hint is off"]);
 }
 
 #[test]
@@ -629,7 +629,7 @@ fn what_it_says_about_the_terminal() {
         for (name, value) in changes {
             sandbox.vars.insert((*name).into(), (*value).into());
         }
-        sandbox.write(".config/slash-hint/config.toml", "[popup]\nrenderer = \"gtk\"\n");
+        sandbox.write(".config/xorez-hint/config.toml", "[popup]\nrenderer = \"gtk\"\n");
         report(&sandbox, &[expected]);
     };
     let nothing = [("WINDOWID", ""), ("DISPLAY", ""), ("WAYLAND_DISPLAY", ""), ("TERM", "linux")];
@@ -643,14 +643,14 @@ fn what_it_says_about_the_terminal() {
 #[test]
 fn what_it_says_about_settings_and_data() {
     let sandbox = Sandbox::new();
-    let config = sandbox.write(".config/slash-hint/config.toml", "[popup]\nrows = 'many'\n");
+    let config = sandbox.write(".config/xorez-hint/config.toml", "[popup]\nrows = 'many'\n");
     let edit = format!("Edit {}", config.display());
     report(&sandbox, &["✗ popup.rows should be a whole number", &edit]);
-    sandbox.write(".config/slash-hint/config.toml", "");
+    sandbox.write(".config/xorez-hint/config.toml", "");
     report(&sandbox, &[&format!("✓ {}", config.display())]);
-    let path = sandbox.write(".local/state/slash-hint/slash-hint.db", &"not a database".repeat(99));
+    let path = sandbox.write(".local/state/xorez-hint/xorez-hint.db", &"not a database".repeat(99));
     fs::set_permissions(&path, fs::Permissions::from_mode(0o644)).unwrap();
-    sandbox.write(".local/state/slash-hint/private", "");
+    sandbox.write(".local/state/xorez-hint/private", "");
     report(
         &sandbox,
         &[
@@ -670,7 +670,7 @@ fn the_environment() {
     let env = Env::new([("HOME", "/home/me"), ("XDG_DATA_HOME", "relative")], Path::new("x"));
     assert_eq!(env.folder("XDG_DATA_HOME", ".local"), Path::new("/home/me/.local"));
     assert_eq!(env.root(), Path::new("/"));
-    let short = |path| slash_hint::utils::paths::short(Path::new(path), &env);
+    let short = |path| xorez_hint::utils::paths::short(Path::new(path), &env);
     assert_eq!((short("/home/me/x").as_str(), short("/etc/x").as_str()), ("~/x", "/etc/x"));
 }
 

@@ -99,7 +99,7 @@ fn merge(keep: &mut Candidate, mut drop: Candidate) {
         keep.here = keep.here.max(drop.here);
         keep.ran = true;
     } else if keep.source == Source::Shell {
-        // Slash Hint knows it is a file; the shell only said it fits.
+        // Xorez Hint knows it is a file; the shell only said it fits.
         swap(keep, &mut drop);
         keep.score = keep.score.max(drop.score);
     }

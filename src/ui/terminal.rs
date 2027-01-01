@@ -11,11 +11,11 @@ use super::controller::Row;
 /// The look of https://khavishauckaloo.github.io, from its assets/style.css. The
 /// window has the same values in its styles.css. There is no other theme.
 const SURFACE: u32 = 0x181818; // --card
-const LINE: u32 = 0x2c2c2c; // --line
+const LINE: u32 = 0x5a3378; // --line
 const TEXT: u32 = 0xeeeeee; // --fg
 const MUTED: u32 = 0xa0a0a0; // --mut
-const ACCENT: u32 = 0xe5e7eb; // --ac
-const SELECTED: u32 = 0x242424; // --ac2
+const ACCENT: u32 = 0xd385ff; // --ac
+const SELECTED: u32 = 0x2e1f3d; // --ac2
 
 const WIDEST: usize = 84;
 

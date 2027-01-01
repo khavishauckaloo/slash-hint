@@ -1,4 +1,4 @@
-# How Slash Hint is tested
+# How Xorez Hint is tested
 
 - [Running the tests yourself](#running-the-tests-yourself)
 - [What is covered](#what-is-covered)
@@ -44,13 +44,14 @@ way. They are covered by typing.
 | **Other sources** | Git, ssh, services, projects and the shells' own completions | 19 |
 | **Protocol** | Bad messages, other users, many shells and crashes | 14 |
 | **Daemon** | Reloading, full and hanging disks, slow sources and closed shells | 29 |
-| **Commands** | Every slash-hint command and every check of doctor | 31 |
+| **Commands** | Every xorez-hint command and every check of doctor | 31 |
 | **The list** | Keys, mouse, small terminals and a daemon that leaves | 28 |
 | **The window** | Its place, the mouse, scrolling, and xterm from the first key to the last | 5 |
 | **Real shells** | Typing into fish, zsh and bash and looking at the screen | 96 |
+| **The old name** | Settings and shell lines from before the rename | 2 |
 | **Speed** | Large histories, large folders and many programs | 4 |
 | **Documentation** | Links, pictures, the version and the list of commands | 8 |
-| | **Total** | **313** |
+| | **Total** | **315** |
 
 <details>
 <summary>Every test, by name</summary>
@@ -341,11 +342,11 @@ way. They are covered by typing.
 - Mouse (fish, zsh, bash)
 - A single match is filled in (fish, zsh, bash)
 - Completing inside a line with wide characters (fish, zsh, bash)
-- A command slash hint does not know (fish, zsh, bash)
+- A command xorez hint does not know (fish, zsh, bash)
 - The shell goes on without the daemon (fish, zsh, bash)
 - Suggestions come back with the daemon (fish, zsh)
 - A daemon that hangs does not hold up typing (fish, zsh, bash)
-- The shell starts after slash hint was deleted (fish, zsh, bash)
+- The shell starts after xorez hint was deleted (fish, zsh, bash)
 - Closing the terminal leaves nothing running (fish, zsh, bash)
 - Interrupting and suspending (fish, zsh, bash)
 - Interrupting right after a key (fish, zsh, bash)
@@ -366,6 +367,13 @@ way. They are covered by typing.
 - Bash with the included blesh in vi mode
 - Bash with a blesh of your own
 - The daemon carries on as the new version after an update
+
+#### The old name
+
+`tests/migrate.rs`
+
+- What was kept under the old name is carried over
+- Newer files are not overwritten
 
 #### Speed
 

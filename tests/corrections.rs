@@ -2,13 +2,13 @@ use std::fs;
 use std::path::Path;
 use std::sync::Arc;
 
-use slash_hint::core::context::{Context, Place, analyse};
-use slash_hint::core::corrections::{closest, distance};
-use slash_hint::core::engine::Engine;
-use slash_hint::core::tokenizer::Shell;
-use slash_hint::sources::history::Run;
-use slash_hint::utils::config::Settings;
-use slash_hint::utils::env::Env;
+use xorez_hint::core::context::{Context, Place, analyse};
+use xorez_hint::core::corrections::{closest, distance};
+use xorez_hint::core::engine::Engine;
+use xorez_hint::core::tokenizer::Shell;
+use xorez_hint::sources::history::Run;
+use xorez_hint::utils::config::Settings;
+use xorez_hint::utils::env::Env;
 
 use crate::support::make_program;
 

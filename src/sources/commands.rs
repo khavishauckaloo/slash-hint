@@ -1,4 +1,4 @@
-//! What Slash Hint knows about commands, read from the files in data/commands.
+//! What Xorez Hint knows about commands, read from the files in data/commands.
 //!
 //! To teach it a command, add a file. No code has to change.
 //!

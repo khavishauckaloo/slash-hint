@@ -22,9 +22,9 @@ use std::time::Duration;
 use gtk::glib::{self, ControlFlow, IOCondition, MainLoop};
 use gtk::{gdk, gio};
 use serde_json::{Value, json};
-use slash_hint::communication::security::is_from;
-use slash_hint::utils::env::Env;
-use slash_hint::utils::paths::{Paths, make_private};
+use xorez_hint::communication::security::is_from;
+use xorez_hint::utils::env::Env;
+use xorez_hint::utils::paths::{Paths, make_private};
 
 use popup::Popup;
 
@@ -42,7 +42,7 @@ fn main() {
         return; // one is running already
     }
     if let Err(why) = run(&paths) {
-        eprintln!("slash-hint: {why}");
+        eprintln!("xorez-hint: {why}");
         exit(1);
     }
 }
@@ -56,10 +56,10 @@ fn run(paths: &Paths) -> Result<(), String> {
     // The look is fixed; the desktop's light or dark setting does not change it.
     adw::StyleManager::default().set_color_scheme(adw::ColorScheme::ForceDark);
     let style = gtk::CssProvider::new();
-    style.load_from_resource("/slash-hint/styles.css");
+    style.load_from_resource("/xorez-hint/styles.css");
     let first = gtk::STYLE_PROVIDER_PRIORITY_USER;
     gtk::style_context_add_provider_for_display(&display, &style, first);
-    gtk::IconTheme::for_display(&display).add_resource_path("/slash-hint/icons");
+    gtk::IconTheme::for_display(&display).add_resource_path("/xorez-hint/icons");
 
     let address = paths.window_socket();
     let listener = listen(paths, &address).map_err(|error| error.to_string())?;
@@ -132,7 +132,7 @@ struct Program {
 
 impl Program {
     fn welcome(self: &Rc<Self>, stream: UnixStream) {
-        if !is_from(&stream, slash_hint::utils::paths::user())
+        if !is_from(&stream, xorez_hint::utils::paths::user())
             || stream.set_nonblocking(true).is_err()
         {
             return;

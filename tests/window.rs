@@ -27,7 +27,7 @@ fn has_screen() -> bool {
 }
 
 fn window(sandbox: &Sandbox) -> PathBuf {
-    sandbox.env().root().join("lib/slash-hint/slash-hint-window")
+    sandbox.env().root().join("lib/xorez-hint/xorez-hint-window")
 }
 
 fn command(sandbox: &Sandbox) -> Command {
@@ -43,7 +43,7 @@ fn xdotool(sandbox: &Sandbox, words: &[&str]) -> String {
 
 /// The window, if it is on the screen. It belongs to this process.
 fn visible(sandbox: &Sandbox) -> Option<String> {
-    let found = xdotool(sandbox, &["search", "--onlyvisible", "--name", "^Slash Hint$"]);
+    let found = xdotool(sandbox, &["search", "--onlyvisible", "--name", "^Xorez Hint$"]);
     found.lines().next().map(str::to_owned)
 }
 
@@ -133,8 +133,8 @@ fn a_window_program_that_is_missing() {
     let mut sandbox = Sandbox::new();
     let moved = sandbox.base().join("moved");
     crate::support::install(&moved);
-    let _ = fs::remove_file(moved.join("lib/slash-hint/slash-hint-window"));
-    sandbox.program = moved.join("bin/slash-hint");
+    let _ = fs::remove_file(moved.join("lib/xorez-hint/xorez-hint-window"));
+    sandbox.program = moved.join("bin/xorez-hint");
     sandbox.run(&["ui"]).says(1, &["the window does not start"]);
 }
 
@@ -161,11 +161,11 @@ fn only_one_window_program_runs() {
     send(&other, &show(1, 1, 2, 0));
     assert_eq!(next(&other)["type"], "failed");
     drop(stream);
-    slash_hint::ui::window::stop(&sandbox.env());
+    xorez_hint::ui::window::stop(&sandbox.env());
     let code = wait("it to end", || second.child.try_wait().unwrap()).code();
     assert_eq!(code, Some(0));
     assert!(!sandbox.paths().window_socket().exists());
-    slash_hint::ui::window::stop(&sandbox.env()); // nothing runs: no harm
+    xorez_hint::ui::window::stop(&sandbox.env()); // nothing runs: no harm
 }
 
 #[test]
@@ -230,7 +230,7 @@ fn from_the_keyboard_to_the_window() {
     }
     let _mouse = MOUSE.lock().unwrap_or_else(|error| error.into_inner());
     let mut sandbox = Sandbox::new();
-    sandbox.write(".config/slash-hint/config.toml", "[popup]\nrenderer = \"gtk\"\n");
+    sandbox.write(".config/xorez-hint/config.toml", "[popup]\nrenderer = \"gtk\"\n");
     for name in ["script.py", "scraper.py", "scales.py"] {
         sandbox.write(&format!("work/{name}"), &format!("{name}\n"));
     }
