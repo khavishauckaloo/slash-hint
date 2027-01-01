@@ -31,6 +31,9 @@ case "${1:-}" in
             # shellcheck source=/dev/null
             source <(cargo llvm-cov show-env --sh)
         fi
+        # Threads that count the same line at once would otherwise lose counts, and a
+        # line that ran can then be reported as one that did not.
+        export RUSTFLAGS="${RUSTFLAGS:-} -Cllvm-args=-instrprof-atomic-counter-update-all"
         cargo llvm-cov clean --workspace ;;
     -*)
         sed -n '2,8s/^# \{0,1\}//p' "$0"
